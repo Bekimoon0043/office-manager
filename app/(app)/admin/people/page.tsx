@@ -16,6 +16,8 @@ type Person = {
   roles: Array<{ id: string; role: string; scope_type: string; division: string | null; project: string | null; process: string | null; valid_until: string | null }>;
 };
 const GRANTABLE = ['LEAD', 'PM', 'ENG', 'REV', 'ACC', 'BUY', 'PROC', 'STORE', 'HOLD', 'DOC', 'SIGN', 'IT', 'DEV', 'AUD', 'MGT'];
+/** Roles that control the company or the platform. Another manager approves them (op_person_add). */
+const CONTROL = ['MGT', 'IT', 'SIGN', 'AUD'];
 
 export default async function PeoplePage() {
   const me = await getMe();
@@ -30,6 +32,16 @@ export default async function PeoplePage() {
     { name: 'primary_division_id', label: 'Division', type: 'division', defaultValue: p?.division_id ?? '' },
     { name: 'employee_ref', label: 'Employee reference', defaultValue: p?.employee_ref ?? '', help: 'Leave empty to allocate the next number.' },
   ];
+  const addFields: FieldSpec[] = [
+    { name: 'full_name', label: 'Full name', required: true },
+    { name: 'email', label: 'Email (sign-in name)', required: true },
+    { name: 'role_code', label: 'Role', type: 'select', required: true, defaultValue: 'EMP', options: [{ value: 'EMP', label: 'Employee · normal access' }, ...roleOptions.filter((r) => !CONTROL.includes(r.value)), ...(me.is_mgt ? roleOptions.filter((r) => CONTROL.includes(r.value)).map((r) => ({ ...r, label: `${r.label} (another manager approves)` })) : [])] },
+    { name: 'primary_division_id', label: 'Division', type: 'division' },
+    { name: 'scope_type', label: 'The role applies to', type: 'select', required: true, defaultValue: 'company', options: [{ value: 'company', label: 'The company' }, { value: 'division', label: 'Their division only' }] },
+    { name: 'job_title', label: 'Job title' },
+    { name: 'phone', label: 'Phone' },
+    ...(me.is_mgt ? [{ name: 'mandate_ref', label: 'Mandate reference and limits', help: 'Required for a signatory (SIGN).', showIf: { field: 'role_code', equals: 'SIGN' } } satisfies FieldSpec] : []),
+  ];
 
   return (
     <>
@@ -37,10 +49,10 @@ export default async function PeoplePage() {
         <PageHeader
           back={{ href: '/admin', label: 'Administration' }}
           title="People, roles and logins"
-          actions={me.is_mgt ? <Action label="Register employee" operation="person.save" variant="primary" description="A new record starts inactive. Activate it, then create the login." fields={personFields()} /> : undefined}
+          actions={<Action label="Add user" operation="person.add" variant="primary" description="They are active at once. Then press “Create login” beside their name and give them the link." fields={addFields} />}
         >
           <p className="mt-2 max-w-2xl text-sm text-muted">
-            A role grant is decided by a manager other than the person concerned. Technical and financial authority are not roles: they are set under “Who decides”.
+            Management and the platform operator add new users with their role. A later role is decided by a manager other than the person concerned. Technical and financial authority are not roles: they are set under “Who decides”.
           </p>
         </PageHeader>
       </div>

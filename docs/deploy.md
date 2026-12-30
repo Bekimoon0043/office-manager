@@ -73,7 +73,7 @@ Each command prints a link that works once. Hand it over in person. Delete `.env
 ## Later versions
 
 1. Run `npm test`. Take a backup if the version contains a new file in `supabase/migrations/`.
-2. Apply new migrations first (`supabase db push`, or run only the new file in the SQL editor), then push the code. Railway replaces the running version only after the health check answers.
+2. Apply new migrations first (`supabase db push`, or run only the new file from `supabase/updates/` in the SQL editor), then push the code. Railway replaces the running version only after the health check answers.
 3. Watch the logs of both services for 15 minutes.
 
 **Go back** when people cannot sign in, pages show errors, or the worker reports failed cycles in a row: Railway, Deployments, the previous version, Redeploy. A database change is not undone by this. Correct it with a new migration, or restore the backup, which also loses everything entered since.

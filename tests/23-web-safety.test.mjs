@@ -28,6 +28,7 @@ test('the setup files for the SQL editor hold exactly the migrations, in order',
   for (const f of readdirSync(new URL('migrations/', dir)).sort()) {
     const i = all.indexOf(read(`migrations/${f}`).trimEnd(), at);
     assert.ok(i >= at, `${f} is missing or changed. Run npm run db:setup-sql`); at = i;
+    if (f > '20261228005201') assert.ok(read(`updates/${f}`).includes(read(`migrations/${f}`).trimEnd()), `The update file for ${f} is missing or changed`);
   }
 });
 
