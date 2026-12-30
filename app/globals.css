@@ -1,0 +1,412 @@
+@import "tailwindcss";
+
+/*
+ * Visual system, see docs/design-plan.md. The logo sets the colours: a forest green frame
+ * (chrome), a neutral work area, bronze only as a thin accent. Pages use these tokens and never
+ * set their own colours. Every pair used for text is at least 4.5:1, control borders 3:1.
+ */
+:root {
+  color-scheme: light;
+  --paper:#ffffff; --ground:#f1f4f0; --raised:#ffffff; --sunken:#ebefea;
+  --ink:#12211a; --muted:#4a5a50; --rule:#d5ddd6; --rule-strong:#728378; --control:#728378;
+  --brand:#0b4a26; --brand-strong:#07381c; --brand-soft:#e4efe7; --on-brand:#ffffff;
+  --gold:#a67c52; --gold-ink:#7a5530; --gold-soft:#f6ede2;
+  --ok:#17693a; --ok-soft:#e3f3e8; --warn:#855000; --warn-soft:#fdf0d5;
+  --danger:#b3261e; --danger-soft:#fce8e6; --info:#1f5c99; --info-soft:#e5eff9;
+  --focus:#0b4a26; --overlay:rgb(5 20 12 / .5);
+  --chart-1:#17804a; --chart-2:#2463ae; --chart-3:#c4822f; --chart-4:#a83a72; --chart-rest:#8b9a90;
+  --edge:rgb(5 30 16 / .08);
+  --lift-card:0 0 0 1px var(--edge), 0 1px 2px rgb(5 30 16 / .05), 0 6px 20px -8px rgb(5 30 16 / .12);
+  --lift-raised:0 0 0 1px var(--edge), 0 2px 4px rgb(5 30 16 / .06), 0 14px 32px -10px rgb(5 30 16 / .22);
+  --shadow-float:0 0 0 1px var(--edge), 0 4px 10px rgb(5 30 16 / .08), 0 28px 64px -12px rgb(5 30 16 / .34);
+  /* the green frame is the same in both themes */
+  --chrome:#032a14; --chrome-active:#0f4224; --chrome-rule:rgb(169 192 177 / .2);
+  --chrome-muted:#a9c0b1; --chrome-gold:#d9b48f; --on-chrome:#ffffff;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+  color-scheme: dark;
+  --paper:#121e18; --ground:#0b1410; --raised:#1a2921; --sunken:#22342a;
+  --ink:#e8eee9; --muted:#a9b8ae; --rule:#2a3b31; --rule-strong:#728a7c; --control:#728a7c;
+  --brand:#7cc79a; --brand-strong:#97d8b0; --brand-soft:#1b3326; --on-brand:#04200f;
+  --gold:#c99f76; --gold-ink:#ddb892; --gold-soft:#33281c;
+  --ok:#7fd19b; --ok-soft:#14341f; --warn:#f0bd62; --warn-soft:#3a2a0c;
+  --danger:#ff9f96; --danger-soft:#451a17; --info:#93c2f2; --info-soft:#152f49;
+  --focus:#c99f76; --overlay:rgb(0 0 0 / .65);
+  --chart-1:#38a169; --chart-2:#4680cc; --chart-3:#c98a3c; --chart-4:#c0558c; --chart-rest:#6f8277;
+  --edge:rgb(214 235 221 / .09);
+  --lift-card:0 0 0 1px var(--edge), inset 0 1px 0 rgb(214 235 221 / .05), 0 6px 20px -8px rgb(0 0 0 / .6);
+  --lift-raised:0 0 0 1px rgb(214 235 221 / .16), inset 0 1px 0 rgb(214 235 221 / .07), 0 14px 32px -10px rgb(0 0 0 / .75);
+  --shadow-float:0 0 0 1px rgb(214 235 221 / .14), inset 0 1px 0 rgb(214 235 221 / .08), 0 28px 64px -12px rgb(0 0 0 / .85);
+  }
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --paper:#121e18; --ground:#0b1410; --raised:#1a2921; --sunken:#22342a;
+  --ink:#e8eee9; --muted:#a9b8ae; --rule:#2a3b31; --rule-strong:#728a7c; --control:#728a7c;
+  --brand:#7cc79a; --brand-strong:#97d8b0; --brand-soft:#1b3326; --on-brand:#04200f;
+  --gold:#c99f76; --gold-ink:#ddb892; --gold-soft:#33281c;
+  --ok:#7fd19b; --ok-soft:#14341f; --warn:#f0bd62; --warn-soft:#3a2a0c;
+  --danger:#ff9f96; --danger-soft:#451a17; --info:#93c2f2; --info-soft:#152f49;
+  --focus:#c99f76; --overlay:rgb(0 0 0 / .65);
+  --chart-1:#38a169; --chart-2:#4680cc; --chart-3:#c98a3c; --chart-4:#c0558c; --chart-rest:#6f8277;
+  --edge:rgb(214 235 221 / .09);
+  --lift-card:0 0 0 1px var(--edge), inset 0 1px 0 rgb(214 235 221 / .05), 0 6px 20px -8px rgb(0 0 0 / .6);
+  --lift-raised:0 0 0 1px rgb(214 235 221 / .16), inset 0 1px 0 rgb(214 235 221 / .07), 0 14px 32px -10px rgb(0 0 0 / .75);
+  --shadow-float:0 0 0 1px rgb(214 235 221 / .14), inset 0 1px 0 rgb(214 235 221 / .08), 0 28px 64px -12px rgb(0 0 0 / .85);
+}
+/* a green panel inside the work area: the same token names, readable on the frame colour */
+.on-chrome {
+  --paper:#121e18; --ground:#0b1410; --raised:#1a2921; --sunken:#22342a;
+  --ink:#e8eee9; --muted:#a9b8ae; --rule:#2a3b31; --rule-strong:#728a7c; --control:#728a7c;
+  --brand:#7cc79a; --brand-strong:#97d8b0; --brand-soft:#1b3326; --on-brand:#04200f;
+  --gold:#c99f76; --gold-ink:#ddb892; --gold-soft:#33281c;
+  --ok:#7fd19b; --ok-soft:#14341f; --warn:#f0bd62; --warn-soft:#3a2a0c;
+  --danger:#ff9f96; --danger-soft:#451a17; --info:#93c2f2; --info-soft:#152f49;
+  --focus:#c99f76; --overlay:rgb(0 0 0 / .65);
+  --chart-1:#38a169; --chart-2:#4680cc; --chart-3:#c98a3c; --chart-4:#c0558c; --chart-rest:#6f8277;
+  --edge:rgb(214 235 221 / .09);
+  --lift-card:0 0 0 1px var(--edge), inset 0 1px 0 rgb(214 235 221 / .05), 0 6px 20px -8px rgb(0 0 0 / .6);
+  --lift-raised:0 0 0 1px rgb(214 235 221 / .16), inset 0 1px 0 rgb(214 235 221 / .07), 0 14px 32px -10px rgb(0 0 0 / .75);
+  --shadow-float:0 0 0 1px rgb(214 235 221 / .14), inset 0 1px 0 rgb(214 235 221 / .08), 0 28px 64px -12px rgb(0 0 0 / .85);
+  --paper:#0f4224; --ground:#0a3519; --sunken:#174d2d; --ink:#ffffff; --muted:#a9c0b1;
+  --rule:rgb(169 192 177 / .25); --rule-strong:#a9c0b1; --control:#a9c0b1;
+  --brand:#ffffff; --brand-strong:#e4efe7; --on-brand:#032a14; --gold:#d9b48f; --focus:#d9b48f;
+  /* lit from the upper right, as the logo is. Every point is at least as dark as chrome-active. */
+  background-color: var(--chrome);
+  background-image: radial-gradient(120% 160% at 100% 0%, #0f4224 0%, #053118 46%, var(--chrome) 78%);
+  color: var(--ink);
+}
+@media (prefers-contrast: more) {
+  :root:root { --rule: var(--control); --edge: var(--control); --muted: var(--ink); }
+}
+@page { size: A4; margin: 14mm; }
+/* paper is always black on white */
+@media print {
+  :root:root:root, :root:root .on-chrome {
+  color-scheme: light;
+  --paper:#ffffff; --ground:#f1f4f0; --raised:#ffffff; --sunken:#ebefea;
+  --ink:#12211a; --muted:#4a5a50; --rule:#d5ddd6; --rule-strong:#728378; --control:#728378;
+  --brand:#0b4a26; --brand-strong:#07381c; --brand-soft:#e4efe7; --on-brand:#ffffff;
+  --gold:#a67c52; --gold-ink:#7a5530; --gold-soft:#f6ede2;
+  --ok:#17693a; --ok-soft:#e3f3e8; --warn:#855000; --warn-soft:#fdf0d5;
+  --danger:#b3261e; --danger-soft:#fce8e6; --info:#1f5c99; --info-soft:#e5eff9;
+  --focus:#0b4a26; --overlay:rgb(5 20 12 / .5);
+  --chart-1:#17804a; --chart-2:#2463ae; --chart-3:#c4822f; --chart-4:#a83a72; --chart-rest:#8b9a90;
+  --edge:rgb(5 30 16 / .08);
+  --lift-card:0 0 0 1px var(--edge), 0 1px 2px rgb(5 30 16 / .05), 0 6px 20px -8px rgb(5 30 16 / .12);
+  --lift-raised:0 0 0 1px var(--edge), 0 2px 4px rgb(5 30 16 / .06), 0 14px 32px -10px rgb(5 30 16 / .22);
+  --shadow-float:0 0 0 1px var(--edge), 0 4px 10px rgb(5 30 16 / .08), 0 28px 64px -12px rgb(5 30 16 / .34);
+  --ground:#ffffff;
+  }
+  :root:root .on-chrome { background: #ffffff; border: 1px solid var(--rule); }
+}
+
+@theme inline {
+  --font-sans: "Inter Variable", "Noto Sans Ethiopic Variable", system-ui, sans-serif;
+  --font-brand: "Cinzel", "Times New Roman", serif;
+
+  --color-paper: var(--paper);
+  --color-ground: var(--ground);
+  --color-raised: var(--raised);
+  --color-sunken: var(--sunken);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-rule: var(--rule);
+  --color-rule-strong: var(--rule-strong);
+  --color-control: var(--control);
+  --color-brand: var(--brand);
+  --color-brand-strong: var(--brand-strong);
+  --color-brand-soft: var(--brand-soft);
+  --color-on-brand: var(--on-brand);
+  --color-gold: var(--gold);
+  --color-gold-ink: var(--gold-ink);
+  --color-gold-soft: var(--gold-soft);
+  --color-ok: var(--ok);
+  --color-ok-soft: var(--ok-soft);
+  --color-warn: var(--warn);
+  --color-warn-soft: var(--warn-soft);
+  --color-danger: var(--danger);
+  --color-danger-soft: var(--danger-soft);
+  --color-info: var(--info);
+  --color-info-soft: var(--info-soft);
+  --color-focus: var(--focus);
+  --color-overlay: var(--overlay);
+  --color-chrome: var(--chrome);
+  --color-chrome-active: var(--chrome-active);
+  --color-chrome-rule: var(--chrome-rule);
+  --color-chrome-muted: var(--chrome-muted);
+  --color-chrome-gold: var(--chrome-gold);
+  --color-on-chrome: var(--on-chrome);
+
+  /* controls, cards, panels */
+  --radius-sm: 8px;
+  --radius-md: 8px;
+  --radius-lg: 14px;
+  --radius-xl: 20px;
+  /* ground, card, raised (hover, active), floating (menus, panels, dialogs) */
+  --shadow-card: var(--lift-card);
+  --shadow-raised: var(--lift-raised);
+  --shadow-panel: var(--shadow-float);
+  --ease-standard: cubic-bezier(0.2, 0, 0.38, 0.9);
+  /* a spring that passes its end by 2% and settles (damping ratio .78) */
+  --ease-spring: linear(0, .044, .147, .278, .416, .547, .662, .759, .838, .898, .943, .975, .996, 1.009, 1.016, 1.019, 1.02, 1.018, 1.016, 1.013, 1.011, 1.008, 1.006, 1.004, 1.003, 1.002, 1.001, 1);
+  --animate-panel-in: rise 320ms var(--ease-spring);
+  --animate-fade-in: fade-in 160ms linear;
+  --animate-fade-out: fade-out 120ms linear both;
+  --animate-dialog-in: dialog-in 360ms var(--ease-spring);
+  --animate-dialog-out: dialog-out 130ms ease-in both;
+  --animate-sheet-in: sheet-in 420ms var(--ease-spring);
+  --animate-sheet-out: sheet-out 160ms ease-in both;
+  --animate-side-in: side-in 460ms var(--ease-spring);
+  --animate-side-out: side-out 170ms ease-in both;
+  --animate-menu-in: menu-in 260ms var(--ease-spring);
+  --animate-menu-out: fade-out 90ms linear both;
+}
+
+/*
+ * Motion, see docs/design-plan.md section 11. Everything that arrives from the server moves with
+ * plain CSS, so the page is complete without scripts and starts at once on slow phones. The
+ * library `motion` is used only where the browser cannot do it: markers that travel between
+ * elements and rows that leave a list (components/motion).
+ */
+@keyframes rise { from { opacity: 0; transform: translateY(8px); } }
+@keyframes fade-in { from { opacity: 0; } }
+@keyframes fade-out { to { opacity: 0; } }
+@keyframes dialog-in { from { opacity: 0; scale: .96; translate: 0 10px; } }
+@keyframes dialog-out { to { opacity: 0; scale: .98; } }
+@keyframes sheet-in { from { transform: translateY(100%); } }
+@keyframes sheet-out { to { transform: translateY(100%); } }
+@keyframes side-in { from { transform: translateX(100%); } }
+@keyframes side-out { to { transform: translateX(100%); } }
+@keyframes menu-in { from { opacity: 0; transform: scale(.95) translateY(-4px); } }
+@keyframes page-in { from { opacity: 0; transform: scale(.992); } }
+@keyframes bar-in { from { transform: scaleX(0); } }
+@keyframes ring { from { opacity: .9; transform: scale(1); } to { opacity: 0; transform: var(--ring-to, scale(1.03, 1.12)); } }
+@keyframes status-in { from { opacity: 0; transform: translateY(70%); } }
+@keyframes status-out { to { opacity: 0; transform: translateY(-70%); } }
+@keyframes pop { 40% { transform: scale(1.35); } }
+@keyframes draw { from { stroke-dashoffset: 1; } }
+/* the count: a second layer runs over the real figure, which takes its place at the end */
+@property --n { syntax: "<integer>"; inherits: false; initial-value: 0; }
+@keyframes count-up { from { --n: 0; opacity: 1; } 99% { opacity: 1; } to { --n: var(--to); opacity: 0; } }
+@keyframes count-under { from, 99% { -webkit-text-fill-color: transparent; } }
+
+/* depth: floors that settle on a tower, blocks that rise, a mark that floats */
+@keyframes settle { from { opacity: 0; transform: translateY(-26px); } }
+@keyframes grow-up { from { transform: scaleY(0); } }
+@keyframes emblem-in { from { opacity: 0; transform: rotateY(-55deg) scale(.86); } }
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+    /* what has focus is never hidden behind the bars */
+    scroll-padding-block: 4.5rem 6rem;
+  }
+  body {
+    background: var(--ground);
+    color: var(--ink);
+    font-family: var(--font-sans);
+    font-size: 1rem;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+  }
+  @media (min-width: 64rem) {
+    html { scroll-padding-block: 5rem 2rem; }
+    body { font-size: 0.875rem; }
+  }
+  h1, h2, h3 {
+    font-weight: 650;
+    letter-spacing: -0.014em;
+    line-height: 1.25;
+  }
+  h1 { letter-spacing: -0.026em; line-height: 1.12; text-wrap: balance; }
+  a { color: inherit; }
+  :lang(am) { line-height: 1.65; }
+  :focus-visible {
+    outline: 2px solid var(--focus);
+    outline-offset: 2px;
+  }
+  /* the title takes the focus after a navigation; it is a place to read on from, not a control */
+  h1[tabindex="-1"]:focus-visible { outline: none; }
+  /* the tap was felt */
+  button:not(:disabled):active { scale: .98; }
+  /* 44px minimum touch target for every control (Vol 12 p.21) */
+  button, select, input, textarea, [role="button"], a.tap, summary {
+    min-height: 44px;
+  }
+  button:not(:disabled), summary { cursor: pointer; }
+  input[type="checkbox"], input[type="radio"] {
+    min-height: 0;
+    width: 20px;
+    height: 20px;
+    accent-color: var(--brand);
+  }
+  input[type="file"]::file-selector-button {
+    margin-right: 0.75rem;
+    padding: 0.25rem 0.75rem;
+    border-radius: 8px;
+    background: var(--sunken);
+    color: var(--ink);
+    font-weight: 600;
+  }
+  table { border-collapse: collapse; }
+  /* the wrapper of a settled row moves, not the row in it; the last one has no line */
+  .settled > * > .enter-row { animation: none; }
+  .settled:last-child > :last-child > * { border-bottom-width: 0; }
+  :is(.enter, .enter-row):nth-child(2) { --at: 35ms; }
+  :is(.enter, .enter-row):nth-child(3) { --at: 70ms; }
+  :is(.enter, .enter-row):nth-child(4) { --at: 105ms; }
+  :is(.enter, .enter-row):nth-child(5) { --at: 140ms; }
+  :is(.enter, .enter-row):nth-child(6) { --at: 175ms; }
+  :is(.enter, .enter-row):nth-child(7) { --at: 210ms; }
+  :is(.enter, .enter-row):nth-child(8) { --at: 245ms; }
+  :is(.enter, .enter-row):nth-child(9) { --at: 280ms; }
+  :is(.enter, .enter-row):nth-child(10) { --at: 315ms; }
+}
+
+@utility num {
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0;
+}
+
+@utility rule-t {
+  border-top: 1px solid var(--rule);
+}
+
+@utility rule-b {
+  border-bottom: 1px solid var(--rule);
+}
+
+/* The surface work lies on: a soft shadow and a hair of an edge. A real line where shadows are lost. */
+@utility card {
+  background-color: var(--paper);
+  box-shadow: var(--lift-card);
+  @media print { box-shadow: none; border: 1px solid var(--rule); }
+  @media (forced-colors: active) { border: 1px solid; }
+}
+
+/* A card that opens something: it lifts under the pointer and gives way under the finger. */
+@utility card-lift {
+  transition: translate 160ms var(--ease-standard), box-shadow 160ms var(--ease-standard), scale 100ms;
+  @media (hover: hover) { &:hover { translate: 0 -2px; box-shadow: var(--lift-raised); } }
+  &:active { scale: .985; }
+}
+
+/*
+ * Depth. A tilted card leans toward the mouse (components/motion/tilt.tsx sets the angles); what is marked
+ * tilt-lift stands out from it. Light follows the mouse as a soft glow. Fingers and "reduce motion" get the flat card.
+ */
+@utility tilt {
+  position: relative;
+  @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+    transform-style: preserve-3d;
+    transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+    transition: transform 260ms var(--ease-spring), box-shadow 160ms var(--ease-standard);
+    &:hover { transition: transform 90ms linear, box-shadow 160ms var(--ease-standard); box-shadow: var(--lift-raised); }
+    &::after {
+      content: ''; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; opacity: 0; transition: opacity 200ms;
+      background: radial-gradient(22rem circle at var(--mx, 50%) var(--my, 50%), color-mix(in srgb, var(--gold) 16%, transparent), transparent 65%);
+    }
+    &:hover::after { opacity: 1; }
+  }
+}
+@utility tilt-lift {
+  @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+    transition: transform 260ms var(--ease-spring);
+    .tilt:hover & { transform: translateZ(34px) rotate(-1.5deg); }
+  }
+}
+/* A coin made of layers: the emblem with a thickness, turned by the angles of the surface around it. */
+@utility coin {
+  transform-style: preserve-3d;
+  transform: perspective(900px) rotateX(calc(var(--rx, 0deg) * var(--turn, 3))) rotateY(calc(var(--ry, 0deg) * var(--turn, 3)));
+  transition: transform 420ms var(--ease-spring);
+}
+
+/* A block with a lit top and a shaded side. The front face alone shows the value. */
+@utility block-3d {
+  position: relative;
+  background-color: var(--c);
+  background-image: linear-gradient(90deg, rgb(255 255 255 / .12), transparent 45%);
+  &::before, &::after { content: ''; position: absolute; background-color: var(--c); }
+  &::before { left: 0; right: 0; bottom: 100%; height: var(--d, 6px); transform-origin: bottom left; transform: skewX(-45deg); background-image: linear-gradient(rgb(255 255 255 / .38), rgb(255 255 255 / .38)); }
+  &::after { top: 0; bottom: 0; left: 100%; width: var(--d, 6px); transform-origin: top left; transform: skewY(-45deg); background-image: linear-gradient(rgb(0 0 0 / .3), rgb(0 0 0 / .3)); }
+  @media (forced-colors: active) { border: 1px solid; }
+}
+@utility rise-block {
+  transform-origin: bottom;
+  @media screen { animation: grow-up 620ms var(--ease-spring) backwards; animation-delay: var(--at, 0ms); }
+}
+@utility settle-in {
+  @media screen { animation: settle 420ms var(--ease-spring) backwards; animation-delay: var(--at, 0ms); }
+}
+
+/*
+ * Glass, only for what floats over the content. Menus ask for more (--tint: 97%), so that a title below
+ * them is never read through. The tint is 88%: the least contrast of muted text,
+ * with the opposite extreme behind it, is 5.8:1 light, 5.2:1 dark and at least 5.6:1 on the green frame (tint 94%).
+ */
+@utility glass {
+  background-color: var(--raised);
+  @supports (backdrop-filter: blur(1px)) {
+    @media screen and (prefers-reduced-transparency: no-preference) and (prefers-contrast: no-preference) {
+      background-color: color-mix(in srgb, var(--raised) var(--tint, 88%), transparent);
+      backdrop-filter: blur(18px) saturate(1.5);
+    }
+  }
+}
+@utility glass-chrome {
+  background-color: var(--chrome);
+  @supports (backdrop-filter: blur(1px)) {
+    @media screen and (prefers-reduced-transparency: no-preference) and (prefers-contrast: no-preference) {
+      background-color: color-mix(in srgb, var(--chrome) 94%, transparent);
+      backdrop-filter: blur(18px) saturate(1.5);
+    }
+  }
+}
+
+/* Entrances. The place in the list sets the delay; after the tenth nothing moves. */
+@utility enter {
+  @media screen { &:nth-child(-n+10) { animation: rise 300ms var(--ease-standard) backwards; animation-delay: var(--at, 0ms); } }
+}
+@utility enter-row {
+  @media screen { &:nth-child(-n+10) { animation: rise 260ms var(--ease-standard) backwards; animation-delay: calc(60ms + var(--at, 0ms)); } }
+}
+@utility page-in {
+  @media screen { animation: page-in 220ms var(--ease-standard); }
+}
+@utility bar-in {
+  transform-origin: left;
+  transition: width 500ms var(--ease-standard);
+  @media screen { animation: bar-in 700ms var(--ease-standard) 120ms backwards; }
+}
+@utility count-up {
+  position: relative;
+  @media screen {
+    animation: count-under 640ms linear;
+    &::after {
+      content: counter(n);
+      counter-reset: n var(--n);
+      position: absolute; inset: 0;
+      -webkit-text-fill-color: currentColor;
+      opacity: 0; pointer-events: none;
+      animation: count-up 640ms cubic-bezier(.16, .84, .3, 1);
+    }
+  }
+}
+
+@utility safe-bottom {
+  padding-bottom: env(safe-area-inset-bottom);
+}
+
+[data-wait] *, [data-wait] *::before, [data-wait] *::after { animation: none !important; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, ::before, ::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}

@@ -1,0 +1,61 @@
+{
+  "name": "luxurycon-platform",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Luxurycon Enterprise Management and Business Automation Platform",
+  "engines": {
+    "node": ">=22.9"
+  },
+  "scripts": {
+    "dev": "next dev",
+    "dev:local": "node tests/local-stack/dev.mjs",
+    "build": "next build",
+    "start": "next start -H 0.0.0.0",
+    "lint": "eslint .",
+    "typecheck": "tsc --noEmit",
+    "test": "node --test --test-concurrency=1 tests/",
+    "worker": "node --env-file-if-exists=.env.local worker/index.mjs",
+    "bootstrap": "node --env-file=.env.local scripts/bootstrap.mjs",
+    "db:setup-sql": "node scripts/build-setup-sql.mjs",
+    "db:reference-data": "node scripts/build-reference-data.mjs"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.25.0",
+    "@fontsource-variable/inter": "^6.0.1",
+    "@fontsource-variable/noto-sans-ethiopic": "^6.0.0",
+    "@fontsource/cinzel": "^6.0.0",
+    "@radix-ui/react-dialog": "^1.1.4",
+    "@radix-ui/react-dropdown-menu": "^2.3.3",
+    "@radix-ui/react-slot": "^1.1.1",
+    "@supabase/ssr": "0.12.7",
+    "@supabase/supabase-js": "2.121.0",
+    "class-variance-authority": "^0.7.1",
+    "clsx": "^2.1.1",
+    "lucide-react": "^0.469.0",
+    "motion": "^15.0.3",
+    "next": "15.5.31",
+    "qrcode-generator": "2.0.4",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "server-only": "^0.0.1",
+    "tailwind-merge": "^3.0.0",
+    "web-push": "^3.6.7"
+  },
+  "overrides": {
+    "next": {
+      "postcss": "^8.5.23"
+    }
+  },
+  "devDependencies": {
+    "@electric-sql/pglite": "0.6.4",
+    "@tailwindcss/postcss": "4.3.5",
+    "@types/node": "^22.10.0",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "@types/web-push": "^3.6.4",
+    "eslint": "^9.17.0",
+    "eslint-config-next": "15.5.31",
+    "tailwindcss": "4.3.5",
+    "typescript": "^5.7.0"
+  }
+}

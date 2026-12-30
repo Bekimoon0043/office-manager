@@ -1,0 +1,13 @@
+node_modules
+.next
+.next-*
+.git
+.claude
+.env
+.env.*
+spec_extract
+tests
+*.tsbuildinfo
+docs
+supabase
+README.md

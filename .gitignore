@@ -1,0 +1,15 @@
+node_modules/
+.next/
+.next-*/
+out/
+*.tsbuildinfo
+.env
+.env.*
+!.env.example
+npm-debug.log*
+.DS_Store
+# The source specification is supplied separately and is not part of the application.
+spec_extract/
+tests/local-stack/.env.stack
+# Tools of the editor, not part of the application.
+.claude/

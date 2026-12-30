@@ -1,0 +1,49 @@
+import type { Metadata } from 'next';
+import { notFound } from 'next/navigation';
+import { fmtDate, fmtDateTime, fmtMoney } from '@/lib/format';
+import { read } from '@/lib/session';
+import type { BiddingHome, Listing } from '@/lib/growth/types';
+import { ListingButton, RuleFacts } from '@/components/growth/bidding';
+import { Buttons, Do } from '@/components/growth/shared';
+import { History } from '@/components/decision';
+import { check } from '@/components/contracts/shared';
+import { DocRef, note, pick, text } from '@/components/engineering/shared';
+import { day, isId, number, qty } from '@/components/stock/shared';
+import { Badge, Empty, Facts, NextStep, Notice, PageHeader, Row, Section, Split, StateBadge } from '@/components/ui/display';
+
+export const metadata: Metadata = { title: 'Lot' };
+
+export default async function ListingPage({ params }: { params: Promise<{ id: string }> }) {
+  const { id } = await params;
+  const l = isId(id) ? await read<Listing | null>('get_listing', { p_id: id }) : null;
+  if (!l) notFound();
+  const { can } = l, base = { listing_id: l.id }, home = can.edit ? await read<BiddingHome | null>('bidding_home') : null, open = l.results.find((r) => r.state === 'open'), f = l.fulfilment, dispute = l.disputes.find((x) => !x.settled_at), valid = l.bids.filter((b) => b.state === 'valid'), waiting = l.state === 'published' && new Date(l.opens_at).getTime() > Date.now();
+  const offer = can.offer && !l.over && !waiting ? <Do op="bidding.offer" variant="primary" base={{ ...base, revision: l.revision, request_key: crypto.randomUUID() }} label="Enter an offer" title="Enter an offer" description="The time of receipt counts, not the time on the paper." fields={[pick('account_id', 'Account', l.accounts, { required: true }), number('amount', `Amount (${l.currency})`)]} /> : null;
+  return (
+    <>
+      <PageHeader back={{ href: '/bidding', label: 'Bidding' }} kicker={<><span className="num">{l.ref}</span> · Lot</>} title={l.title} state={<StateBadge kind="bd_listing" state={l.state} />} actions={<>
+        {home && can.edit ? <ListingButton d={home} l={l} /> : null}
+        {can.dispute ? <Do op="bidding.dispute" base={base} label="Raise a dispute" title="Raise a dispute" fields={[pick('account_id', 'Raised for', l.accounts), note('What is disputed', true, 'details')]} /> : null}
+        {can.cancel ? <Do op="bidding.close" base={{ ...base, cancel: true }} variant="danger" label="Cancel the lot" title="Cancel the lot" fields={[note('Why')]} /> : null}</>} />
+      {l.involved ? <Notice tone="warn" title="You take part in this lot">You see only your own side. You cannot review or decide it.</Notice> : null}
+      {l.state === 'draft' ? <NextStep mine={can.publish} text={can.publish ? 'Compare the lot with its documents, then publish it.' : 'Another operator must check and publish it.'}>{can.publish ? <Do op="bidding.publish" base={base} variant="primary" label="Publish" confirm="Publish this lot? Its rules and description cannot change afterwards." /> : null}</NextStep>
+        : l.state === 'published' ? <NextStep mine={can.close} text={l.over ? 'The time is over. Close the lot to fix the result.' : waiting ? `Offers can be entered from ${fmtDateTime(l.opens_at)}.` : `Open for offers until ${fmtDateTime(l.closes_at)}.`}>{can.close ? <Do op="bidding.close" base={base} variant="primary" label="Close the lot" confirm="Close this lot and fix the result?" /> : offer}</NextStep>
+        : l.state === 'closed' ? <NextStep mine={can.award} holder={can.award ? null : l.reviewer_name} text={dispute ? 'A dispute must be settled before the outcome.' : 'Review the result and record the outcome.'}>{can.award && open && !dispute ? <Do op="bidding.award" kit="award" base={{ result_id: open.id }} variant="primary" label="Record the outcome" title="Outcome of the lot" fields={[pick('outcome', 'Outcome', [{ value: 'confirm', label: 'Confirm the leading offer' }, { value: 'none', label: 'No award' }], { required: true }), ...(open.bid_id ? [] : [{ ...pick('bid_id', 'Offer', valid.map((b) => ({ value: b.id, label: `${b.ref}${b.account ? `, ${b.account}` : ''}${b.amount !== null ? `, ${fmtMoney(b.amount, l.currency)}` : ''}` })), { required: true, help: 'Only a leading offer can be confirmed.' }), showIf: { field: 'outcome', equals: 'confirm' } }]), note('Reason')]} /> : null}</NextStep>
+        : f?.state === 'open' ? <NextStep mine={can.fulfil} text="Awarded. Record delivery, inspection and payment." /> : <NextStep idle text={l.state === 'awarded' ? 'Awarded and delivered.' : l.state === 'no_award' ? 'Ended without an award.' : 'Cancelled.'} />}
+      <Split sideLabel="This lot" side={<>
+        <Section title="Rules"><RuleFacts r={l.rule} /></Section>
+        <Section title="Details"><Facts items={[['Opened by', l.seller], ['Reviewer', l.reviewer_name], ['Quantity', qty(l.quantity, l.unit)], ['Where it is', l.location], ['Limit', l.limit_amount !== null ? fmtMoney(l.limit_amount, l.currency) : null], ['Smallest step', l.step !== null ? fmtMoney(l.step, l.currency) : null], ['Who can take part', l.eligibility], ['Opens', fmtDateTime(l.opens_at)], ['Ends', fmtDateTime(l.closes_at)], ['Note', l.note]]} /></Section>
+        <Section title="History"><History events={l.history} /></Section></>}>
+        <Section title="What it is"><Row><p className="whitespace-pre-line">{l.description}</p></Row><Facts items={[['Condition', l.condition], ['What we do not know', l.uncertain], ['Looking at it', l.inspection], ['Ownership', <span key="o">{l.ownership} <DocRef doc={l.document} /></span>]]} /></Section>
+        {l.results.length ? <Section title="Result">{l.results.map((r) => <Row key={r.id} emphasis={r.state === 'open'}><div className="flex flex-wrap justify-between gap-2"><p className="font-semibold">{r.winner ? `${r.winner.account}, ${fmtMoney(r.winner.amount, l.currency)}` : r.bid_id ? 'Leading offer fixed' : 'No single leading offer'}</p><Badge tone={r.state === 'confirmed' ? 'ok' : r.state === 'open' ? 'warn' : 'neutral'}>{({ open: 'To be reviewed', confirmed: 'Confirmed', no_award: 'No award', replaced: 'Replaced' } as Record<string, string>)[r.state] ?? r.state}</Badge></div><p>{r.basis}</p><p className="num text-muted">Round {r.round}, offers received until {fmtDateTime(r.cutoff)}</p>{r.note ? <p>{r.note}</p> : null}</Row>)}</Section> : null}
+        {f ? <Section title="Delivery" action={can.fulfil ? <span className="flex flex-wrap gap-2"><Do op="bidding.fulfil" size="sm" base={{ fulfilment_id: f.id }} label="Record a step" title="Delivery, inspection and payment" description="Fill in what is done. Money itself moves outside the system." fields={[...(l.buys.length ? [pick('buy_request_id', 'Approved purchase request', l.buys, { defaultValue: f.buy_request_id ?? '', help: 'Needed when Luxurycon buys.' })] : []), text('disposal_ref', 'Approved disposal', f.disposal_ref, { help: 'Needed when Luxurycon sells.' }), day('collected_on', 'Collected on', f.collected_on), day('delivered_on', 'Delivered on', f.delivered_on), day('inspected_on', 'Inspected on', f.inspected_on), text('inspection', 'Result of the inspection', f.inspection), day('paid_on', 'Paid on', f.paid_on), text('payment_ref', 'Reference of the payment', f.payment_ref), check('close', 'Everything is done. Close the delivery')]} /></span> : null}>
+          <Facts items={[['Agreed', f.agreed], ['State', <StateBadge key="s" kind="bd_check" state={f.state} />], ['Purchase', f.buy], ['Disposal', f.disposal_ref], ['Collected', f.collected_on ? fmtDate(f.collected_on) : null], ['Delivered', f.delivered_on ? fmtDate(f.delivered_on) : null], ['Inspected', f.inspected_on ? `${fmtDate(f.inspected_on)}. ${f.inspection}` : null], ['Paid', f.paid_on ? `${fmtDate(f.paid_on)}. ${f.payment_ref}` : null]]} /></Section> : null}
+        <Section title="Offers" count={l.bids.length} action={offer}>
+          {!l.visible && l.bids.length ? <Row><p className="text-muted">Names and amounts stay closed until the time is over.</p></Row> : null}
+          {l.bids.length ? l.bids.map((b) => <Row key={b.id}><div className="flex flex-wrap justify-between gap-2"><p className="font-semibold"><span className="num">{b.ref}</span>{b.account ? `, ${b.account}` : ''}{b.amount !== null ? <span className="num">, {fmtMoney(b.amount, l.currency)}</span> : null}</p><StateBadge kind="bd_bid" state={b.state} /></div><p className="num text-muted">Received {fmtDateTime(b.received_at)}</p>{b.reason ? <p>{b.reason}</p> : null}
+            {b.state === 'valid' ? <Buttons>{can.offer && !l.over && l.rule.withdrawal === 'until_close' ? <Do op="bidding.withdraw" size="sm" variant="quiet" base={{ bid_id: b.id, kind: 'withdraw' }} label="Withdraw" title={`Withdraw ${b.ref}`} fields={[note('Why', true, 'reason')]} /> : null}{can.disqualify ? <Do op="bidding.withdraw" size="sm" variant="quiet" base={{ bid_id: b.id, kind: 'disqualify' }} label="Exclude" title={`Exclude ${b.ref}`} fields={[note('Rule that was broken', true, 'reason')]} /> : null}</Buttons> : null}</Row>) : <Empty>No offer was entered.</Empty>}</Section>
+        {l.disputes.length ? <Section title="Disputes" count={l.disputes.filter((x) => !x.settled_at).length}>{l.disputes.map((x) => <Row key={x.id} emphasis={x.mine}><div className="flex flex-wrap justify-between gap-2"><p className="font-semibold">{x.details}</p><Badge tone={x.settled_at ? 'ok' : 'warn'}>{x.settled_at ? 'Settled' : 'Open'}</Badge></div><p className="num text-muted">{x.ref}, {x.raised_by_name}, {fmtDateTime(x.raised_at)}</p>{x.outcome ? <p>{x.outcome} ({x.settled_by_name})</p> : null}{x.mine ? <Buttons><Do op="bidding.dispute" size="sm" variant="primary" base={{ dispute_id: x.id }} label="Settle" title="Settle the dispute" fields={[note('Outcome and reason', true, 'outcome')]} /></Buttons> : null}</Row>)}</Section> : null}
+      </Split>
+    </>
+  );
+}

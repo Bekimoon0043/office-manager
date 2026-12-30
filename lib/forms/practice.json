@@ -1,0 +1,186 @@
+[
+ {
+  "form": "F03",
+  "values": {
+   "record_id": "EXAMPLE-01",
+   "scope_ref": "REQ-40",
+   "owner": "Accountant",
+   "recorded_on": "2026-12-26",
+   "request_ref": "REQ-40",
+   "eligible_min": "2",
+   "mandatory_source": "Yes",
+   "named_sources": "Factory A",
+   "response_due": "2026-12-28T10:00",
+   "budget_ref": "BUD-40",
+   "alternatives": "Yes"
+  }
+ },
+ {
+  "form": "F04",
+  "values": {
+   "record_id": "EXAMPLE-02",
+   "scope_ref": "REQ-40",
+   "owner": "Accountant",
+   "recorded_on": "2026-12-26",
+   "sourcing_ref": "EXAMPLE-01",
+   "supplier": "Factory A",
+   "offer_number": "PF-40",
+   "revision": "2",
+   "original_file": "FILE-EXAMPLE",
+   "valid_until": "2027-01-20",
+   "item": "Nozzle",
+   "quantity": "40",
+   "unit": "each",
+   "currency": "ETB",
+   "unit_price": "7500",
+   "stated_total": "300000",
+   "tax_basis": "Excluded",
+   "freight_basis": "Excluded",
+   "terms": "Example only"
+  }
+ },
+ {
+  "form": "F04",
+  "values": {
+   "record_id": "EXAMPLE-03",
+   "scope_ref": "REQ-40",
+   "owner": "Accountant",
+   "recorded_on": "2026-12-26",
+   "sourcing_ref": "EXAMPLE-01",
+   "supplier": "Supplier C",
+   "offer_number": "PF-41",
+   "revision": "1",
+   "original_file": "FILE-EXAMPLE-C",
+   "valid_until": "2027-01-20",
+   "item": "Nozzle",
+   "quantity": "40",
+   "unit": "each",
+   "currency": "ETB",
+   "unit_price": "7650",
+   "stated_total": "305000",
+   "tax_basis": "Excluded",
+   "freight_basis": "Excluded",
+   "terms": "Intentional total mismatch"
+  }
+ },
+ {
+  "form": "S05",
+  "values": {
+   "record_id": "EXAMPLE-04",
+   "scope_ref": "PO-42",
+   "owner": "Engineer",
+   "recorded_on": "2026-12-26",
+   "receipt_line": "PO-42-L1",
+   "inspector": "Engineer 1",
+   "unit": "each",
+   "inspected": "48",
+   "accepted": "42",
+   "held": "6",
+   "rejected": "0",
+   "test_evidence": "EXAMPLE-QA",
+   "disposition": "Six held for inspection"
+  }
+ },
+ {
+  "form": "S07",
+  "values": {
+   "record_id": "EXAMPLE-05",
+   "scope_ref": "PO-42",
+   "owner": "Site lead",
+   "recorded_on": "2026-12-26",
+   "demand_line": "NEED-1",
+   "item": "Nozzle",
+   "lot": "LOT-A",
+   "location": "Store",
+   "unit": "each",
+   "usable": "42",
+   "reserved": "35",
+   "requested": "8",
+   "required_by": "2026-12-30"
+  }
+ },
+ {
+  "form": "C02",
+  "values": {
+   "record_id": "EXAMPLE-06",
+   "scope_ref": "VAR-05",
+   "owner": "PM",
+   "recorded_on": "2026-12-26",
+   "variation_ref": "VAR-05",
+   "offer_revision": "2",
+   "currency": "ETB",
+   "offered": "6019200",
+   "accepted": "5133600",
+   "pending": "885600",
+   "rejected": "0",
+   "withdrawn": "0",
+   "client_response": "REPLY-EXAMPLE"
+  }
+ },
+ {
+  "form": "R03",
+  "values": {
+   "record_id": "EXAMPLE-07",
+   "scope_ref": "DAY-26",
+   "owner": "Automation",
+   "recorded_on": "2026-12-26",
+   "run_ref": "RUN-26",
+   "cutoff": "2026-12-26T18:00",
+   "expected": "13",
+   "published": "12",
+   "complete": "11",
+   "missing_ids": "REPORT-X",
+   "service_owner": "IT"
+  }
+ },
+ {
+  "form": "Q08",
+  "values": {
+   "record_id": "EXAMPLE-08",
+   "scope_ref": "PROJ-A",
+   "owner": "Engineer",
+   "recorded_on": "2026-12-26",
+   "baseline": "BASE-01",
+   "package": "Installation",
+   "weight": "45",
+   "unit": "positions",
+   "planned_quantity": "60",
+   "verified_quantity": "35",
+   "evidence_revision": "CHECK-1"
+  }
+ },
+ {
+  "form": "R07",
+  "values": {
+   "record_id": "EXAMPLE-09",
+   "scope_ref": "Office",
+   "owner": "Processor",
+   "recorded_on": "2026-12-26",
+   "business_date": "2026-12-26",
+   "opening": "8",
+   "new_cases": "3",
+   "reopened": "1",
+   "inbound": "0",
+   "closed": "4",
+   "outbound": "1",
+   "actual_closing": "7"
+  }
+ },
+ {
+  "form": "U05",
+  "values": {
+   "record_id": "EXAMPLE-10",
+   "scope_ref": "Import trial",
+   "owner": "IT",
+   "recorded_on": "2026-12-26",
+   "batch": "MB01",
+   "source": "120",
+   "loaded": "114",
+   "duplicates": "3",
+   "omitted": "2",
+   "quarantined": "1",
+   "crosswalk_ref": "LINK-01",
+   "reviewer": "Reviewer"
+  }
+ }
+]
