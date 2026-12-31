@@ -1,5 +1,5 @@
 import { notFound, redirect } from 'next/navigation';
-import { read } from '@/lib/session';
+import { read } from '@/lib/core/queries';
 import { isId } from '@/components/stock/shared';
 
 const PATHS: Record<string, string> = { com_contract: '', com_event: 'events/', com_clock: 'deadlines/', com_notice: 'notices/', com_variation: 'variations/', com_claim: 'claims/', com_cert: 'payments/' };

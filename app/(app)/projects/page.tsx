@@ -1,9 +1,7 @@
 import Link from 'next/link';
 import type { Metadata } from 'next';
-import { getMe, read } from '@/lib/session';
-import { peopleNames } from '@/lib/data';
-import { createClient } from '@/lib/supabase/server';
-import { ProjectCard, type CardFigures } from '@/components/projects/card';
+import { loadProjectList } from '@/lib/core/workspaces';
+import { ProjectCard } from '@/components/projects/card';
 import { Donut } from '@/components/graphs/donut';
 import { ChartCard } from '@/components/graphs/parts';
 import { Skyline } from '@/components/graphs/skyline';
@@ -21,29 +19,13 @@ const VIEWS = {
 } as const;
 type View = keyof typeof VIEWS;
 
-type Row = {
-  id: string; ref: string | null; name: string; stage: string; entry_route: string; is_paused: boolean; pm_id: string | null;
-  creator_id: string; client_name: string | null; duplicate_state: string | null; pause_reason: string | null; updated_at: string; bid_deadline: string | null;
-};
-
 export default async function ProjectsPage({ searchParams }: { searchParams: Promise<{ view?: string }> }) {
   const sp = await searchParams;
   const view: View = sp.view && sp.view in VIEWS ? (sp.view as View) : 'ongoing';
-  const me = await getMe();
-  const supabase = await createClient();
-  const names = await peopleNames();
-  const { data, error } = await supabase
-    .from('projects')
-    .select('id, ref, name, stage, entry_route, is_paused, pm_id, creator_id, client_name, duplicate_state, pause_reason, updated_at, bid_deadline')
-    .order('updated_at', { ascending: false })
-    .limit(500);
-  if (error) throw new Error(error.message);
-  const all = (data ?? []) as Row[];
-  const isException = (p: Row) => !['closed', 'unsuccessful'].includes(p.stage) && (p.is_paused || p.duplicate_state === 'review' || (p.stage !== 'draft' && p.stage !== 'intake' && p.stage !== 'terminated' && !p.pm_id));
-  const inView = (p: Row, v: View) => (v === 'exceptions' ? isException(p) : (VIEWS[v].stages as readonly string[]).includes(p.stage));
+  const { me, names, rows: all, figures } = await loadProjectList(view);
+  const isException = (p: typeof all[number]) => !['closed', 'unsuccessful'].includes(p.stage) && (p.is_paused || p.duplicate_state === 'review' || (p.stage !== 'draft' && p.stage !== 'intake' && p.stage !== 'terminated' && !p.pm_id));
+  const inView = (p: typeof all[number], v: View) => (v === 'exceptions' ? isException(p) : (VIEWS[v].stages as readonly string[]).includes(p.stage));
   const rows = all.filter((p) => inView(p, view));
-  // the same read the dashboard uses: progress, what is late or on hold, and whose move it is
-  const figures = new Map(view === 'history' || !rows.length ? [] : (await read<{ projects: CardFigures[] }>('dashboard')).projects.map((x) => [x.id, x]));
 
   const towers = view === 'ongoing' ? rows.flatMap((p) => { const x = figures.get(p.id); return x?.progress?.status === 'ok' ? [{ id: p.id, name: p.name, ref: p.ref, done: Number(x.progress.accepted_pct ?? 0), plan: x.planned_pct, href: `/projects/${p.id}`, paused: p.is_paused }] : []; }).sort((a, b) => ((b.plan ?? b.done) - b.done) - ((a.plan ?? a.done) - a.done)) : [];
   const INKS = ['chart-1', 'chart-2', 'chart-3', 'chart-4', 'chart-rest'] as const;

@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { fmtDate, fmtDateTime, fmtMoney } from '@/lib/format';
-import { read } from '@/lib/session';
+import { read } from '@/lib/core/queries';
 import type { BiddingHome, Listing } from '@/lib/growth/types';
 import { ListingButton, RuleFacts } from '@/components/growth/bidding';
 import { Buttons, Do } from '@/components/growth/shared';

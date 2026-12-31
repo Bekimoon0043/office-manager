@@ -1,5 +1,5 @@
 import { notFound, redirect } from 'next/navigation';
-import { read } from '@/lib/session';
+import { read } from '@/lib/core/queries';
 
 /** Opens a record that lives inside a project's technical file, at its own place on the page. */
 export default async function OpenRecord({ params }: { params: Promise<{ type: string; id: string }> }) {

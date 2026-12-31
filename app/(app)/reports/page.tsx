@@ -1,10 +1,8 @@
 import Link from 'next/link';
 import type { Metadata } from 'next';
-import { getMe, read } from '@/lib/session';
-import { peopleNames } from '@/lib/data';
-import { createClient } from '@/lib/supabase/server';
+import { loadReportCorrections, loadReportLogs, loadReportsHome } from '@/lib/core/workspaces';
 import { fmtDate, fmtDateTime, fmtDay, fmtNumber } from '@/lib/format';
-import { CASE_TYPES, FAMILIES, INCLUSION, type DayState, type Queue, type ReportLine, type ReportsHome } from '@/lib/reports';
+import { CASE_TYPES, FAMILIES, INCLUSION, type DayState, type ReportLine } from '@/lib/reports';
 import { ReportTabs, gapText } from '@/components/reports/shared';
 import { cn } from '@/lib/utils';
 import { PlanBar } from '@/components/charts';
@@ -16,12 +14,6 @@ import { Badge, Empty, Facts, Notice, PageHeader, Row, RowLink, Section, StateBa
 import { Button } from '@/components/ui/button';
 
 export const metadata: Metadata = { title: 'Reports' };
-type Corrections = {
-  disputes: Array<{ id: string; ref: string; fact: string; was: string; now: string; state: string; raised_by: string; reviewer: string | null; due_at: string | null; report_date: string; subject: string | null; mine: boolean }>;
-  amendments: Array<{ report_id: string; edition: number; subject: string | null; title: string | null; report_date: string; at: string; reason: string | null }>;
-  unreconciled: Array<{ id: string; name: string; queue: Queue }>;
-};
-
 const LINK = 'tap inline-flex min-h-11 items-center font-semibold text-brand underline-offset-4 hover:underline';
 
 function Days({ days, current }: { days: DayState[]; current: string }) {
@@ -97,7 +89,7 @@ export default async function ReportsPage({ searchParams }: { searchParams: Prom
   );
   if (view === 'logs') return <>{header}<ReportTabs current="logs" /><Logs /></>;
   if (view === 'fixes') return <>{header}<ReportTabs current="fixes" /><Fixes /></>;
-  const h = await read<ReportsHome>('reports_home', { p_date: date });
+  const h = await loadReportsHome(date);
   if (view === 'papers') {
     const groups = [...new Set(h.papers.map((p) => p.on))];
     return (
@@ -157,7 +149,7 @@ export default async function ReportsPage({ searchParams }: { searchParams: Prom
 }
 
 async function Fixes() {
-  const c = await read<Corrections>('report_corrections_page');
+  const c = await loadReportCorrections();
   return (
     <>
       <Section title="Disputed facts" count={c.disputes.length} className="mb-5">
@@ -173,16 +165,8 @@ async function Fixes() {
   );
 }
 
-type LogRow = { id: string; ref: string; project_id: string | null; process_id: string | null; report_date: string; author_id: string; state: string; is_late: boolean; no_activity: boolean; work_done: string | null };
 async function Logs() {
-  await getMe();
-  const supabase = await createClient(), names = await peopleNames();
-  const [{ data: logs }, { data: projects }, { data: processes }] = await Promise.all([
-    supabase.from('daily_logs').select('id, ref, project_id, process_id, report_date, author_id, state, is_late, no_activity, work_done, received_at').order('received_at', { ascending: false }).limit(80),
-    supabase.from('projects').select('id, ref, name'), supabase.from('processes').select('id, name'),
-  ]);
-  const scope = new Map<string, string>([...(projects ?? []).map((p) => [p.id as string, `${p.ref ?? ''} ${p.name}`.trim()] as [string, string]), ...(processes ?? []).map((p) => [p.id as string, p.name as string] as [string, string])]);
-  const rows = (logs ?? []) as LogRow[];
+  const { names, rows, scope } = await loadReportLogs();
   return (
     <Section title="Logs" count={rows.length}>
       {rows.length === 0 ? <Empty>No daily log is visible to you yet.</Empty> : rows.map((l) => (

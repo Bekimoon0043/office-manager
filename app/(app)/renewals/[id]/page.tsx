@@ -2,7 +2,7 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { readableDocuments } from '@/lib/data';
 import { fmtDate, fmtDateTime } from '@/lib/format';
-import { read } from '@/lib/session';
+import { read } from '@/lib/core/queries';
 import { asOptions, KINDS, PROBLEMS, type RenewalDetail } from '@/lib/renewals';
 import { Action } from '@/components/action';
 import { History } from '@/components/decision';

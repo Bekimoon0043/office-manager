@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { fmtDate, fmtMoney, fmtNumber } from '@/lib/format';
-import { read } from '@/lib/session';
+import { read } from '@/lib/core/queries';
 import type { Customer, Entitlement } from '@/lib/growth/types';
 import { Buttons, Do, RequestLink } from '@/components/growth/shared';
 import { CustomerButton, ReportItem } from '@/components/growth/products';

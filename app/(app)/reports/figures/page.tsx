@@ -1,6 +1,6 @@
 import Link from 'next/link';
 import type { Metadata } from 'next';
-import { read } from '@/lib/session';
+import { read } from '@/lib/core/queries';
 import { fmtDate, fmtNumber, todayInCompanyTz } from '@/lib/format';
 import type { FigureCard } from '@/lib/reports';
 import { Period, dayParam } from '@/components/reports/period';

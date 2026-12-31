@@ -1,7 +1,6 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import { read } from '@/lib/session';
-import type { ContractsOverview } from '@/lib/contracts';
+import { loadContractsOverview } from '@/lib/core/workspaces';
 import { WaitingEvents } from '@/components/contracts/capture';
 import { CertRow, ClockRow, ContractRow, EventRow, NoticeRow, OfferRow, PermitRow, SecurityItem, PositionMeters } from '@/components/contracts/shared';
 import { MoneyFigures, money } from '@/components/buying/shared';
@@ -17,7 +16,7 @@ const VIEWS = [['now', 'Now'], ['events', 'Instructions and delays'], ['contract
 export default async function ContractsPage({ searchParams }: { searchParams: Promise<{ view?: string }> }) {
   const sp = await searchParams;
   const view = VIEWS.find(([k]) => k === sp.view)?.[0] ?? 'now';
-  const o = await read<ContractsOverview | null>('contracts_overview', { p_view: view });
+  const o = await loadContractsOverview(view);
   const tabs = VIEWS.map(([key, label]) => ({ key, label, href: key === 'now' ? '/contracts' : `/contracts?view=${key}` }));
   if (!o) return null;
   const quiet = view === 'now' && ![o.clocks, o.events, o.notices, o.offers, o.permits, o.certs, o.securities].some((x) => x?.length);

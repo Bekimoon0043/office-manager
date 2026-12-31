@@ -8,6 +8,7 @@ import { InboxLive } from '@/components/inbox-live';
 import { MotionProvider } from '@/components/motion/provider';
 import { FocusTitle } from '@/components/focus-title';
 import { lacksTwoStep } from '@/components/two-step-notice';
+import { roleProfile } from '@/lib/role-profile';
 
 export const dynamic = 'force-dynamic';
 
@@ -25,7 +26,8 @@ export default async function AppLayout({ children }: { children: React.ReactNod
     people: (people.data ?? []).map((p): DirectoryPerson => ({ id: p.id, name: p.full_name, job_title: p.job_title, division_id: p.primary_division_id })),
     divisions: (divisions.data ?? []) as DirectoryDivision[],
   };
-  const flags = { admin: me.is_mgt || me.is_it || me.is_aud, rollout: rollout.data === true, growth: growth.data, unread: me.unread };
+  const role = roleProfile(me);
+  const flags = { admin: me.is_mgt || me.is_it || me.is_aud, rollout: rollout.data === true, growth: growth.data, unread: me.unread, roleCode: role.code };
   const authorities = [me.is_mgt && 'Management', me.is_tec && 'Technical authority', me.is_fin && 'Financial authority'].filter(Boolean).join(' · ');
 
   const small = (await cookies()).get('rail')?.value === 'small';

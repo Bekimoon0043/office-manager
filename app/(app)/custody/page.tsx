@@ -1,7 +1,8 @@
 import type { Metadata } from 'next';
 import { readableDocuments } from '@/lib/data';
 import { createClient } from '@/lib/supabase/server';
-import { getMe, hasRole, read } from '@/lib/session';
+import { getMe, hasRole } from '@/lib/session';
+import { read } from '@/lib/core/queries';
 import type { Original } from '@/lib/renewals';
 import { Action } from '@/components/action';
 import { depositFields, Originals } from '@/components/renewal';

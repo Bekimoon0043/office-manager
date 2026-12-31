@@ -1,7 +1,7 @@
 import { headers } from 'next/headers';
 import { notFound } from 'next/navigation';
 import qrcode from 'qrcode-generator';
-import { read } from '@/lib/session';
+import { read } from '@/lib/core/queries';
 import type { UnitDetail } from '@/lib/stock';
 import { isId } from '@/components/stock/shared';
 import { PageHeader } from '@/components/ui/display';

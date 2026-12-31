@@ -1,5 +1,5 @@
 import { notFound } from 'next/navigation';
-import { read } from '@/lib/session';
+import { read } from '@/lib/core/queries';
 import { Notice, PageHeader } from '@/components/ui/display';
 import { BaselineForm, type BaselinePackage } from './baseline-form';
 

@@ -2,7 +2,7 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import type { ReactNode } from 'react';
 import { fmtDate, fmtNumber } from '@/lib/format';
-import { read } from '@/lib/session';
+import { read } from '@/lib/core/queries';
 import { COST_STATES, COSTS, EXCEPTIONS, RULES, TAX, TECH_RESULTS, type Instruction, type Offer, type RoundDetail } from '@/lib/buying';
 import { choose } from '@/lib/stock';
 import { OfferChecks } from '@/components/assist/offer-checks';

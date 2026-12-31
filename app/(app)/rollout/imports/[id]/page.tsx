@@ -3,7 +3,7 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { fmtDate, fmtDateTime, fmtNumber } from '@/lib/format';
 import { subjectHref } from '@/lib/labels';
-import { read } from '@/lib/session';
+import { read } from '@/lib/core/queries';
 import { CONTENT, TARGETS, type FieldKind, type ImportPage, type ImportRow } from '@/lib/rollout';
 import { Action, type FieldSpec } from '@/components/action';
 import { check, person } from '@/components/contracts/shared';

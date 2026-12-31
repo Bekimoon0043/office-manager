@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { fmtDate, fmtDateTime, fmtMoney, fmtNumber, todayInCompanyTz } from '@/lib/format';
-import { read } from '@/lib/session';
+import { read } from '@/lib/core/queries';
 import type { EstateUnit, Hold } from '@/lib/growth/types';
 import { BUILD, BUILD_NEXT, options } from '@/lib/growth/words';
 import { UnitForm, unitName } from '@/components/growth/estate';

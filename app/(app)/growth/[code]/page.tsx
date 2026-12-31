@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { fmtDate, fmtDateTime, fmtMoney, fmtNumber } from '@/lib/format';
-import { read } from '@/lib/session';
+import { read } from '@/lib/core/queries';
 import type { GrowthFunction, Measure, MeasureSum, Revision } from '@/lib/growth/types';
 import type { FieldSpec, Option } from '@/components/action';
 import { Buttons, Decision, Do, ModeBadge, file, isOpen, lines, many, waitsFor } from '@/components/growth/shared';

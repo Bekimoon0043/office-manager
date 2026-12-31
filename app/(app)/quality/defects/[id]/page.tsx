@@ -2,7 +2,7 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { projectChoices, readableIds } from '@/lib/data';
 import { fmtDateTime, fmtNumber } from '@/lib/format';
-import { read } from '@/lib/session';
+import { read } from '@/lib/core/queries';
 import { CAUSES, FIXES, opts, type DefectDetail } from '@/lib/engineering';
 import { Expandable } from '@/components/motion/expandable';
 import { RecordStep } from '@/components/engineering/record';

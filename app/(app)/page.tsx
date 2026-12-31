@@ -1,29 +1,18 @@
 import Link from 'next/link';
-import { getMe, read } from '@/lib/session';
+import { loadHomeModel } from '@/lib/core/queries';
+import type { HomeNextItem as NextItem } from '@/lib/core/types';
 import { CircleCheck } from 'lucide-react';
 import { fmtDateTime, fmtDay, fmtRelative } from '@/lib/format';
-import { compareDecisions, openRequestHrefs } from '@/lib/decisions';
+import { compareDecisions } from '@/lib/decisions';
 import { subjectHref } from '@/lib/labels';
 import { lacksTwoStep, TwoStepNotice } from '@/components/two-step-notice';
 import { Badge, Empty, RowLink, Section, Split, StateBadge } from '@/components/ui/display';
 import { DecisionRow } from '@/components/home/decision-row';
-import { Changes, FocusCard, Folded, greeting, Hero, QuickActions, type Change } from '@/components/home/parts';
+import { Changes, FocusCard, Folded, greeting, Hero, QuickActions } from '@/components/home/parts';
+import { RoleWorkspace } from '@/components/home/role-workspace';
+import { roleProfile } from '@/lib/role-profile';
 
 export const metadata = { title: 'Home' };
-
-type NextItem = {
-  kind: string; rank: number; type: string; id: string; ref: string | null; title: string; action: string;
-  detail?: string | null; due_at?: string | null; since?: string | null; state?: string | null; overdue?: boolean;
-};
-type WaitingItem = { type: string; id: string; ref: string | null; title: string; state: string; since: string | null; waiting_on: string | null };
-type ExceptionItem = {
-  id: string; kind: string; summary: string; action_needed: string | null; subject_type: string | null; subject_id: string | null;
-  subject_ref: string | null; opened_at: string; owner: string | null;
-};
-type MyWork = {
-  next: NextItem[]; waiting: WaitingItem[]; unread: number;
-  management: { exceptions: ExceptionItem[]; unowned_processes: Array<{ id: string; name: string }> } | null;
-};
 
 const KIND_LABEL: Record<string, string> = {
   growth: 'Growth', rollout: 'Rollout', assist: 'Assistance', decision: 'Decision', task: 'Task', reminder: 'Reminder', intake: 'Work request', follow_up: 'Hold to clear', deadline: 'Due time request',
@@ -74,8 +63,8 @@ function TodoRow({ n }: { n: NextItem }) {
 }
 
 export default async function HomePage() {
-  const me = await getMe();
-  const [work, brief, requestAt] = await Promise.all([read<MyWork>('my_work'), read<{ changes: Change[] }>('dashboard_brief'), openRequestHrefs()]);
+  const { me, work, brief, requestAt } = await loadHomeModel();
+  const role = roleProfile(me);
   const now = new Date();
   const first = me.person.name.split(' ')[0];
   // held work belongs to whoever can remove the hold; it is followed here, not counted as mine to do (Vol 12 p.1)
@@ -153,6 +142,7 @@ export default async function HomePage() {
           <p className="flex items-center gap-3 rounded-lg bg-paper/60 px-5 py-5 ring-1 ring-rule"><CircleCheck className="size-6 shrink-0 text-ok" aria-hidden="true" />New work appears here as soon as it is routed to you.</p>
         )}
       </Hero>
+      <RoleWorkspace profile={role} />
       {lacksTwoStep(me) ? <TwoStepNotice /> : null}
 
       <Split

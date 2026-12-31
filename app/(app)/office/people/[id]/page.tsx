@@ -1,6 +1,7 @@
 import { notFound } from 'next/navigation';
 import { fmtDate, fmtDateTime } from '@/lib/format';
-import { getMe, read } from '@/lib/session';
+import { getMe } from '@/lib/session';
+import { read } from '@/lib/core/queries';
 import { DUTY_KINDS, MOVE_KINDS, PAPER_KINDS, type StaffFile } from '@/lib/office';
 import { choose } from '@/lib/stock';
 import { Action } from '@/components/action';

@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import { projectOptions } from '@/lib/data';
-import { read } from '@/lib/session';
+import { read } from '@/lib/core/queries';
 import { asOptions, KINDS, type RenewalsOverview } from '@/lib/renewals';
 import { Action } from '@/components/action';
 import { peopleFields, RenewalRow, sourceFields } from '@/components/renewal';

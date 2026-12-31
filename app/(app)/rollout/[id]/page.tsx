@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { fmtDateTime } from '@/lib/format';
-import { read } from '@/lib/session';
+import { read } from '@/lib/core/queries';
 import { SOURCE_KIND, type Check, type Release } from '@/lib/rollout';
 import { Action } from '@/components/action';
 import { person } from '@/components/contracts/shared';

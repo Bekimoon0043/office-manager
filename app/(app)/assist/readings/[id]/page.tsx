@@ -1,7 +1,8 @@
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { fmtDateTime } from '@/lib/format';
-import { getMe, read } from '@/lib/session';
+import { getMe } from '@/lib/session';
+import { read } from '@/lib/core/queries';
 import { FAULTS, type Reading } from '@/lib/assist';
 import { subjectHref } from '@/lib/labels';
 import { Action } from '@/components/action';

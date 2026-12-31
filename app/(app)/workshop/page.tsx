@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { fmtDate, fmtMoney, fmtNumber } from '@/lib/format';
-import { read } from '@/lib/session';
+import { read } from '@/lib/core/queries';
 import type { WorkshopChoices, WorkshopHome } from '@/lib/growth/types';
 import { CapacityBar } from '@/components/growth/capacity';
 import { Do } from '@/components/growth/shared';

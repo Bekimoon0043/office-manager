@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { fmtDate, fmtNumber } from '@/lib/format';
-import { read } from '@/lib/session';
+import { read } from '@/lib/core/queries';
 import type { Definition, WorkshopChoices } from '@/lib/growth/types';
 import { Buttons, Decision, Do, file, isOpen, many, rows, waitsFor } from '@/components/growth/shared';
 import { DefinitionButton } from '@/components/growth/workshop';

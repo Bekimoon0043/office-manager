@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { todayInCompanyTz } from '@/lib/format';
-import { read } from '@/lib/session';
+import { read } from '@/lib/core/queries';
 import type { GrowthFlags } from '@/components/nav';
 import type { Starter } from '@/components/action';
 import { kitOf } from '@/lib/growth/templates';

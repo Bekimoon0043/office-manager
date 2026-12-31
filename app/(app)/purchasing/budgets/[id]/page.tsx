@@ -1,7 +1,7 @@
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { fmtDateTime } from '@/lib/format';
-import { read } from '@/lib/session';
+import { read } from '@/lib/core/queries';
 import { TAX, type BudgetDetail } from '@/lib/buying';
 import { Action } from '@/components/action';
 import { DocRef, LINK, note, text } from '@/components/engineering/shared';

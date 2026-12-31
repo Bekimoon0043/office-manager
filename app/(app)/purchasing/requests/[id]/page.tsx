@@ -1,7 +1,7 @@
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { fmtDate } from '@/lib/format';
-import { read } from '@/lib/session';
+import { read } from '@/lib/core/queries';
 import { PLANS, type NeedLine, type RequestDetail } from '@/lib/buying';
 import { choose } from '@/lib/stock';
 import { Action } from '@/components/action';

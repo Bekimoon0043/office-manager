@@ -2,7 +2,7 @@ import { notFound } from 'next/navigation';
 import { fmtDate, todayInCompanyTz } from '@/lib/format';
 import { EVERY, WEEKDAYS, type Setup } from '@/lib/office';
 import { choose } from '@/lib/stock';
-import { read } from '@/lib/session';
+import { read } from '@/lib/core/queries';
 import { Action } from '@/components/action';
 import { ITEM, check, person } from '@/components/contracts/shared';
 import { DocRef, note, pick, text } from '@/components/engineering/shared';

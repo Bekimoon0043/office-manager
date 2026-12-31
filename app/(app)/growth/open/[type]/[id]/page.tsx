@@ -1,5 +1,5 @@
 import { notFound, redirect } from 'next/navigation';
-import { read } from '@/lib/session';
+import { read } from '@/lib/core/queries';
 import { isId } from '@/components/stock/shared';
 
 /** Opens a record that lives inside another one, on the page of that record. */

@@ -1,7 +1,7 @@
 import Link from 'next/link';
 import { notFound, redirect } from 'next/navigation';
 import { fmtDate, fmtNumber } from '@/lib/format';
-import { read } from '@/lib/session';
+import { read } from '@/lib/core/queries';
 import { COST_GROUPS, COST_STAGES, type ClaimDetail } from '@/lib/contracts';
 import { Action } from '@/components/action';
 import { History } from '@/components/decision';

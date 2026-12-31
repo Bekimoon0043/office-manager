@@ -1,5 +1,5 @@
 import { notFound, redirect } from 'next/navigation';
-import { read } from '@/lib/session';
+import { read } from '@/lib/core/queries';
 import { isId } from '@/components/stock/shared';
 
 /** A staff paper is shown in the staff file it belongs to. */

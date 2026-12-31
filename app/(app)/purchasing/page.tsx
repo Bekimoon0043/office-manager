@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { projectOptions } from '@/lib/data';
-import { read } from '@/lib/session';
+import { loadBuyingOverview } from '@/lib/core/workspaces';
 import { SUPPLIER_KINDS, TAX, type BuyingOverview } from '@/lib/buying';
 import { choose } from '@/lib/stock';
 import { Action } from '@/components/action';
@@ -21,7 +21,7 @@ const VIEWS = [['now', 'Now'], ['requests', 'Requests'], ['sourcing', 'Offers'],
 export default async function PurchasingPage({ searchParams }: { searchParams: Promise<{ view?: string }> }) {
   const sp = await searchParams;
   const view = VIEWS.find(([k]) => k === sp.view)?.[0] ?? 'now';
-  const o = await read<BuyingOverview | null>('buying_overview', { p_view: view });
+  const o = await loadBuyingOverview(view);
   const tabs = VIEWS.map(([key, label]) => ({ key, label, href: key === 'now' ? '/purchasing' : `/purchasing?view=${key}` }));
   if (!o) return <><PageHeader title="Purchasing" /><Tabs current={view} tabs={tabs} /><Section><Empty>This part is open to the people who buy, pay and approve.</Empty></Section></>;
   const quiet = view === 'now' && ![o.needs, o.rounds, o.orders, o.shipments, o.payments, o.checks, o.cases].some((x) => x?.length);

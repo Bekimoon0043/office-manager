@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { projectOptions } from '@/lib/data';
 import { fmtDate, fmtMoney, toLocalInput } from '@/lib/format';
-import { read } from '@/lib/session';
+import { loadStockOverview } from '@/lib/core/workspaces';
 import { CATEGORIES, COUNT_KINDS, PLACE_KINDS, SCHEDULE_KINDS, VALUE_STATES, choose, unitName, type Overview } from '@/lib/stock';
 import { Action } from '@/components/action';
 import { pick, text } from '@/components/engineering/shared';
@@ -22,7 +22,7 @@ const VIEWS = [['now', 'Now'], ['mine', 'With me'], ['items', 'Items'], ['places
 export default async function StockPage({ searchParams }: { searchParams: Promise<{ view?: string; q?: string }> }) {
   const sp = await searchParams;
   const view = VIEWS.find(([k]) => k === sp.view)?.[0] ?? 'now';
-  const o = await read<Overview | null>('stock_overview', { p_view: view });
+  const o = await loadStockOverview(view);
   const tabs = VIEWS.map(([key, label]) => ({ key, label, href: key === 'now' ? '/stock' : `/stock?view=${key}` }));
   if (!o) return <><PageHeader title="Stock and assets" /><Tabs current={view} tabs={tabs.filter((t) => t.key !== 'value')} /><Section><Empty>The cost of stock is open to finance and management only.</Empty></Section></>;
   const me = o.me;

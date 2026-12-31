@@ -1,7 +1,7 @@
 import Link from 'next/link';
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
-import { read } from '@/lib/session';
+import { read } from '@/lib/core/queries';
 import { fmtDate, fmtDateTime } from '@/lib/format';
 import { stateLabel } from '@/lib/labels';
 import type { Evidence, Standard } from '@/lib/reports';

@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { fmtDate, fmtDateTime, fmtMoney } from '@/lib/format';
-import { read } from '@/lib/session';
+import { read } from '@/lib/core/queries';
 import type { EstateHome } from '@/lib/growth/types';
 import { Building, UnitForm, unitName } from '@/components/growth/estate';
 import { LINK } from '@/components/engineering/shared';

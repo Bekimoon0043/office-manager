@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { fmtDate, fmtMoney, todayInCompanyTz } from '@/lib/format';
-import { read } from '@/lib/session';
+import { read } from '@/lib/core/queries';
 import type { Product, WorkItem } from '@/lib/growth/types';
 import { BILLING, PRIORITY, STAGE, options } from '@/lib/growth/words';
 import { Buttons, Do, RequestLink, file } from '@/components/growth/shared';

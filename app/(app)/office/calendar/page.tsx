@@ -2,7 +2,7 @@ import Link from 'next/link';
 import { fmtDate, fmtDateTime, fmtDay, todayInCompanyTz } from '@/lib/format';
 import { ENTRY_KINDS, type Entry } from '@/lib/office';
 import { subjectHref } from '@/lib/labels';
-import { read } from '@/lib/session';
+import { read } from '@/lib/core/queries';
 import { Empty, PageHeader, RowLink, Section } from '@/components/ui/display';
 import { Button } from '@/components/ui/button';
 

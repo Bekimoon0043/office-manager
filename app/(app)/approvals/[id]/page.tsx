@@ -1,5 +1,5 @@
 import { notFound, redirect } from 'next/navigation';
-import { read } from '@/lib/session';
+import { read } from '@/lib/core/queries';
 import type { Approval } from '@/lib/types';
 import { decidedAt } from '@/lib/decisions';
 import { RequestRecord } from '@/components/decisions/record';

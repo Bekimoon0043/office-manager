@@ -1,5 +1,5 @@
 import { notFound } from 'next/navigation';
-import { read } from '@/lib/session';
+import { read } from '@/lib/core/queries';
 import { SUPPLIER_KINDS, type SupplierDetail } from '@/lib/buying';
 import { Action } from '@/components/action';
 import { History } from '@/components/decision';

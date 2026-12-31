@@ -1,7 +1,7 @@
 import Link from 'next/link';
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
-import { read } from '@/lib/session';
+import { read } from '@/lib/core/queries';
 import { fmtDate, fmtDateTime, fmtDay } from '@/lib/format';
 import { RecordStep } from '@/components/engineering/record';
 import { Action } from '@/components/action';

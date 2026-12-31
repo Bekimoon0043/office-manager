@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { projectChoices } from '@/lib/data';
-import { read } from '@/lib/session';
+import { read } from '@/lib/core/queries';
 import type { EngineeringFile } from '@/lib/engineering';
 import { Notice, PageHeader, StateBadge, Tabs } from '@/components/ui/display';
 import { ProjectLink } from '@/components/project-link';

@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import type { Metadata } from 'next';
-import { getMe, read } from '@/lib/session';
+import { getMe } from '@/lib/session';
+import { read } from '@/lib/core/queries';
 import { projectOptions } from '@/lib/data';
 import { fmtDateTime } from '@/lib/format';
 import { BASIS_LABELS } from '@/lib/labels';

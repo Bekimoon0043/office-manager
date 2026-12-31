@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import { redirect } from 'next/navigation';
-import { getMe, read } from '@/lib/session';
+import { getMe } from '@/lib/session';
+import { read } from '@/lib/core/queries';
 import { processOptions, projectOptions } from '@/lib/data';
 import { fmtDate } from '@/lib/format';
 import { ROLE_NAMES } from '@/lib/labels';

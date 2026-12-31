@@ -1,7 +1,8 @@
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { CalendarPlus, Check, ClipboardList, Hammer, Minus, Package as Box, PenLine, ShoppingCart } from 'lucide-react';
-import { getMe, read } from '@/lib/session';
+import { getMe } from '@/lib/session';
+import { read } from '@/lib/core/queries';
 import { createClient } from '@/lib/supabase/server';
 import { openRequestHrefs } from '@/lib/decisions';
 import { peopleNames, readableDocuments } from '@/lib/data';

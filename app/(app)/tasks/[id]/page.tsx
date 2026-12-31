@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
-import { getMe, read } from '@/lib/session';
+import { getMe } from '@/lib/session';
+import { read } from '@/lib/core/queries';
 import { evidenceOptions, filingClassOptions } from '@/lib/data';
 import { fmtDateTime, fmtRelative } from '@/lib/format';
 import type { Approval, EvidenceDoc, HistoryEvent, NextStepInfo } from '@/lib/types';

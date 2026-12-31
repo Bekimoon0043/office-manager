@@ -2,7 +2,7 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { projectChoices } from '@/lib/data';
 import { fmtDate, fmtDateTime, fmtNumber, todayInCompanyTz } from '@/lib/format';
-import { read } from '@/lib/session';
+import { read } from '@/lib/core/queries';
 import { WORKSHOPS, type LotDetail } from '@/lib/engineering';
 import { Expandable } from '@/components/motion/expandable';
 import { Meter } from '@/components/projects/parts';

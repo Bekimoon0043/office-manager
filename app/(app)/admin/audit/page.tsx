@@ -1,7 +1,8 @@
 import Link from 'next/link';
 import type { Metadata } from 'next';
 import { redirect } from 'next/navigation';
-import { getMe, read } from '@/lib/session';
+import { getMe } from '@/lib/session';
+import { read } from '@/lib/core/queries';
 import { fmtDateTime } from '@/lib/format';
 import { subjectHref } from '@/lib/labels';
 import { eventText } from '@/lib/events';

@@ -1,6 +1,6 @@
 import { notFound } from 'next/navigation';
 import { fmtDateTime } from '@/lib/format';
-import { read } from '@/lib/session';
+import { read } from '@/lib/core/queries';
 import { filingClassOptions, projectOptions, projectStageScope } from '@/lib/data';
 import { CHANNELS, type Intake } from '@/lib/assist';
 import { Action } from '@/components/action';

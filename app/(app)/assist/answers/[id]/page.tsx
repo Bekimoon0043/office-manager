@@ -1,6 +1,6 @@
 import { notFound } from 'next/navigation';
 import { fmtDateTime } from '@/lib/format';
-import { read } from '@/lib/session';
+import { read } from '@/lib/core/queries';
 import { projectOptions } from '@/lib/data';
 import { choose } from '@/lib/stock';
 import { TOPICS, type Answer } from '@/lib/assist';

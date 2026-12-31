@@ -1,7 +1,7 @@
 import Link from 'next/link';
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
-import { read } from '@/lib/session';
+import { read } from '@/lib/core/queries';
 import { fmtDate, fmtDateTime, fmtNumber, todayInCompanyTz } from '@/lib/format';
 import type { FigureDetail } from '@/lib/reports';
 import { ExportButton } from '@/components/reports/export-button';

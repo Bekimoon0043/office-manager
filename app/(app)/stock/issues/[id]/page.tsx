@@ -1,7 +1,7 @@
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { fmtDate, fmtDateTime, todayInCompanyTz } from '@/lib/format';
-import { read } from '@/lib/session';
+import { read } from '@/lib/core/queries';
 import { CLOSING_KINDS, PURPOSES, choose, unitName, type IssueDetail } from '@/lib/stock';
 import { Action, type FieldSpec } from '@/components/action';
 import { History } from '@/components/decision';

@@ -1,6 +1,6 @@
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
-import { read } from '@/lib/session';
+import { read } from '@/lib/core/queries';
 import { fmtDateTime, fmtDay, fmtNumber } from '@/lib/format';
 import type { BuyingReport } from '@/lib/buying';
 import type { ContractsReport } from '@/lib/contracts';

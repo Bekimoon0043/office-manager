@@ -1,7 +1,7 @@
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { fmtDate, fmtDateTime } from '@/lib/format';
-import { read } from '@/lib/session';
+import { read } from '@/lib/core/queries';
 import { CHANNELS, EFFECTS, INSTRUCTIONS, NOTE_KINDS, PARTS, TAGS, type EventDetail } from '@/lib/contracts';
 import { choose } from '@/lib/stock';
 import { Action } from '@/components/action';

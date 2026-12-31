@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { fmtDateTime } from '@/lib/format';
-import { read } from '@/lib/session';
+import { read } from '@/lib/core/queries';
 import { projectOptions } from '@/lib/data';
 import { choose } from '@/lib/stock';
 import { CHANNELS, TOPICS, type AssistHome, type Row } from '@/lib/assist';

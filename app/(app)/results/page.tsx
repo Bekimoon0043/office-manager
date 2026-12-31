@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import { read } from '@/lib/session';
+import { read } from '@/lib/core/queries';
 import { fmtDate, fmtDateTime, todayInCompanyTz } from '@/lib/format';
 import type { Evidence, ReviewBrief, Standard } from '@/lib/reports';
 import { Action } from '@/components/action';

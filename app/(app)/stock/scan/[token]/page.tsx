@@ -1,7 +1,7 @@
 import Link from 'next/link';
 import { redirect } from 'next/navigation';
 import { fmtDate } from '@/lib/format';
-import { read } from '@/lib/session';
+import { read } from '@/lib/core/queries';
 import { Notice, PageHeader } from '@/components/ui/display';
 import { Button } from '@/components/ui/button';
 

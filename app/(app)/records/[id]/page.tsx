@@ -1,6 +1,6 @@
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
-import { read } from '@/lib/session';
+import { read } from '@/lib/core/queries';
 import { fmtDate, fmtDateTime, fmtNumber } from '@/lib/format';
 import type { Approval, EvidenceDoc, HistoryEvent } from '@/lib/types';
 import { ProjectLink } from '@/components/project-link';

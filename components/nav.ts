@@ -5,7 +5,7 @@ import {
 
 /** What of Volume 17 this person may see. Everything is off until management switches it on. */
 export type GrowthFlags = { growth: boolean; workshop: boolean; products: boolean; events: boolean; bidding: boolean; estate: boolean; spaces: boolean };
-export type NavFlags = { admin: boolean; rollout: boolean; unread: number; growth?: GrowthFlags | null };
+export type NavFlags = { admin: boolean; rollout: boolean; unread: number; growth?: GrowthFlags | null; roleCode?: string };
 export type NavItem = { href: string; label: string; icon: LucideIcon };
 export type NavGroup = { label: string; items: NavItem[] };
 
@@ -26,7 +26,7 @@ const GROWTH: Array<NavItem & { flag: keyof GrowthFlags }> = [
 
 export function navGroups(flags: NavFlags): NavGroup[] {
   const growth = GROWTH.filter((x) => flags.growth?.[x.flag]).map(({ href, label, icon }) => ({ href, label, icon }));
-  return [
+  const groups: NavGroup[] = [
     { label: 'Work', items: [HOME, TASKS, { href: '/approvals', label: 'Decisions', icon: Stamp }, INBOX] },
     { label: 'Projects', items: [PROJECTS, REPORTS, { href: '/quality', label: 'Quality', icon: ShieldCheck }, { href: '/contracts', label: 'Contracts', icon: Handshake }] },
     { label: 'Supply', items: [{ href: '/purchasing', label: 'Purchasing', icon: ShoppingCart }, { href: '/stock', label: 'Stock and assets', icon: Boxes }] },
@@ -48,6 +48,31 @@ export function navGroups(flags: NavFlags): NavGroup[] {
       ],
     },
   ];
+  const focusByRole: Record<string, string[]> = {
+    MGT: ['/dashboard', '/approvals', '/office', '/admin/exceptions'],
+    TEC: ['/quality', '/projects', '/approvals'],
+    FIN: ['/dashboard', '/purchasing', '/contracts', '/approvals'],
+    LEAD: ['/tasks', '/projects', '/office', '/reports'],
+    PM: ['/projects', '/tasks', '/reports', '/quality'],
+    ENG: ['/tasks', '/projects', '/quality'],
+    REV: ['/approvals', '/quality', '/reports', '/documents'],
+    ACC: ['/purchasing', '/contracts', '/reports', '/approvals'],
+    BUY: ['/purchasing', '/stock', '/tasks', '/contracts'],
+    PROC: ['/purchasing', '/documents', '/tasks', '/reports'],
+    STORE: ['/stock', '/purchasing', '/tasks', '/office'],
+    HOLD: ['/stock', '/tasks', '/documents'],
+    DOC: ['/documents', '/registers', '/reports', '/approvals'],
+    SIGN: ['/approvals', '/contracts', '/documents'],
+    IT: ['/admin', '/assist', '/dashboard', '/office'],
+    DEV: ['/tasks', '/products', '/documents', '/reports'],
+    AUD: ['/dashboard', '/reports', '/documents', '/admin/audit'],
+    EMP: ['/tasks', '/projects', '/reports', '/documents'],
+  };
+  const allItems = groups.flatMap((group) => group.items);
+  const focus = (focusByRole[flags.roleCode ?? ''] ?? []).map((href) => allItems.find((item) => item.href === href)).filter((item): item is NavItem => Boolean(item));
+  if (!focus.length) return groups;
+  const focused = new Set(focus.map((item) => item.href));
+  return [{ label: 'Your role', items: focus }, ...groups.map((group) => ({ ...group, items: group.items.filter((item) => !focused.has(item.href)) })).filter((group) => group.items.length)];
 }
 
 export function isActive(path: string, href: string) {

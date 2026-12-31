@@ -1,14 +1,13 @@
-import type { Control } from '@/lib/rollout';
 import Link from 'next/link';
 import type { Metadata } from 'next';
-import { getMe, read, hasRole } from '@/lib/session';
+import { hasRole } from '@/lib/session';
+import { loadDashboardModel } from '@/lib/core/queries';
+import type { DashboardAttention as Attention, DashboardAuthority as Authority, DashboardProject as Project } from '@/lib/core/types';
 import { fmtDateTime, fmtDay, fmtMoney, fmtRelative } from '@/lib/format';
-import { compareDecisions, openRequestHrefs } from '@/lib/decisions';
+import { compareDecisions } from '@/lib/decisions';
 import { BASIS_LABELS, stateLabel, subjectHref } from '@/lib/labels';
-import type { NextStepInfo } from '@/lib/types';
-import type { RenewalsOverview } from '@/lib/renewals';
 import { ArrowRight } from 'lucide-react';
-import { Changes, FocusCard, Folded, Hero, type Change, type Figure } from '@/components/home/parts';
+import { Changes, FocusCard, Folded, Hero, type Figure } from '@/components/home/parts';
 import { Expandable } from '@/components/motion/expandable';
 import { LinkPending } from '@/components/link-pending';
 import { PlanBar } from '@/components/charts';
@@ -20,49 +19,6 @@ import { Badge, Empty, FilterChips, Notice, Row, RowLink, Section, Split, StateB
 import { Table, Td, Th, Tr } from '@/components/ui/table';
 
 export const metadata: Metadata = { title: 'Dashboard' };
-
-type Progress = { status: string; accepted_pct?: number; reason?: string } | null;
-type Project = {
-  id: string; ref: string | null; name: string; stage: string; entry_route: string; paused: boolean; owner: string | null; mine: boolean;
-  client: string | null; division: string | null; progress: Progress; planned_pct: number | null; next_step: NextStepInfo;
-  open_tasks: number; overdue_tasks: number; blocked_tasks: number; pending_decisions: number; last_update: string | null; report_status: string | null;
-};
-type Dashboard = {
-  scope: 'company' | 'division' | 'personal';
-  projects: Project[];
-  decisions: Array<{
-    request_id: string; ref: string; title: string; action: string; requirement: string; label: string | null; state: string;
-    opened_at: string | null; due_at: string | null; overdue: boolean | null; hold_reason: string | null; waiting_on: string | null; mine: boolean;
-  }>;
-  people: Array<{ person_id: string; name: string; division: string | null; open: number; overdue: number; blocked: number; to_acknowledge: number; in_review: number }> | null;
-  intake_queue: Array<{ task_id: string; ref: string; title: string; since: string; requested_by: string | null; division: string | null }> | null;
-  my_tasks: { open: number; overdue: number; due_today: number; in_review: number; blocked: number };
-  scheduler: { last_success_at: string | null; stale: boolean; last_error: string | null } | null;
-};
-type Authority = { name: string | null; basis: string | null; status: string; original: string | null } | null;
-type Attention = {
-  kind: string; id: string; ref: string | null; title: string; reasons: string[]; holder: string | null; mine: boolean; action: string;
-  since: string | null; late: boolean; project_ref: string | null; project_name: string | null; division: string | null;
-};
-type Brief = {
-  as_of: string;
-  authority: { tec: Authority; fin: Authority };
-  attention: Attention[];
-  coverage: Array<{ business_date: string; expected: number; produced: number; complete: number; missing: number; pending: number }>;
-  changes: Change[];
-  commercial: Array<{
-    project_id: string; ref: string | null; name: string; stage: string; currency: string | null; contract_value: number | null; preliminary_value: number | null;
-    pursuit_allowance: number | null; pursuit_spend: number | null; pursuit_spend_confirmed: boolean;
-  }> | null;
-  overdue_work: { overdue: number; dated: number; undated: number } | null;
-  /** open work with every task in one group only */
-  task_split: { late: number; blocked: number; to_accept: number; working: number; review: number };
-  my_records: {
-    to_acknowledge: Array<{ document_id: string; ref: string; title: string; issue_ref: string; since: string }>;
-    held: Array<{ ref: string; title: string; due: string | null; overdue: boolean | null }>;
-  };
-  distribution: { unacknowledged: number; recalls_open: number } | null;
-};
 
 const ONGOING = ['mobilizing', 'executing', 'testing', 'aftercare'];
 const POTENTIAL = ['intake', 'pursuit', 'submitted', 'awarded'];
@@ -176,8 +132,7 @@ const KIND_BUTTON: Record<string, string> = { task: 'Open the task', project: 'O
 
 export default async function DashboardPage({ searchParams }: { searchParams: Promise<{ division?: string }> }) {
   const sp = await searchParams;
-  const me = await getMe();
-  const [d, b, renewals, requestAt, controls] = await Promise.all([read<Dashboard>('dashboard'), read<Brief>('dashboard_brief'), read<RenewalsOverview>('renewals_overview'), openRequestHrefs(), read<Control[]>('record_controls')]);
+  const { me, dashboard: d, brief: b, renewals, requestAt, controls } = await loadDashboardModel();
   const stopped = controls.filter((c) => c.kind === 'continuity');
   // open cases, anything without a verified date, and what falls due in the next 90 days
   const dueRenewals = renewals.items.filter((x) => x.state !== 'ended' && (x.case || x.days_left === null || x.days_left <= 90));

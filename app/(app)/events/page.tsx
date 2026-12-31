@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { fmtDateTime, fmtNumber } from '@/lib/format';
-import { read } from '@/lib/session';
+import { read } from '@/lib/core/queries';
 import type { EventsHome } from '@/lib/growth/types';
 import { EventButton } from '@/components/growth/events';
 import { Buttons, Do, many } from '@/components/growth/shared';

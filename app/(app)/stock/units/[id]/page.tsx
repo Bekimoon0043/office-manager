@@ -2,7 +2,7 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { projectOptions } from '@/lib/data';
 import { fmtDate, fmtDateTime, fmtMoney, todayInCompanyTz } from '@/lib/format';
-import { read } from '@/lib/session';
+import { read } from '@/lib/core/queries';
 import { CATEGORIES, CONDITIONS, METHODS, OWNERS, SCHEDULE_KINDS, SERVICE_KINDS, VALUE_STATES, choose, unitName, type UnitDetail, type UnitPlace } from '@/lib/stock';
 import { Action } from '@/components/action';
 import { History } from '@/components/decision';

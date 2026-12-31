@@ -2,7 +2,7 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { readableIds } from '@/lib/data';
 import { fmtDateTime, fmtNumber, fmtDate, toLocalInput } from '@/lib/format';
-import { read } from '@/lib/session';
+import { read } from '@/lib/core/queries';
 import { ENVIRONMENTS, opts, resultOf, type InspectionDetail } from '@/lib/engineering';
 import { RecordStep } from '@/components/engineering/record';
 import { Action, type FieldSpec } from '@/components/action';

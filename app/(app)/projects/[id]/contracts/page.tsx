@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
-import { read } from '@/lib/session';
+import { read } from '@/lib/core/queries';
 import { CONTRACT_KINDS, type ProjectContracts } from '@/lib/contracts';
 import { choose } from '@/lib/stock';
 import { Action } from '@/components/action';

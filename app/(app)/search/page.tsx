@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react';
 import type { Metadata } from 'next';
 import { CalendarClock, FileText, FolderKanban, HandCoins, ListTodo, PencilRuler, Rocket, ScanText, Search, Sprout, ShoppingCart, UserRound, Users, Warehouse, type LucideIcon } from 'lucide-react';
-import { read } from '@/lib/session';
+import { read } from '@/lib/core/queries';
 import { fmtDate } from '@/lib/format';
 import { subjectHref } from '@/lib/labels';
 import { Empty, PageHeader, Row, RowLink, Section, StateBadge } from '@/components/ui/display';

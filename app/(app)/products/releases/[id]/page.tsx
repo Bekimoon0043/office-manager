@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { fmtDateTime, toLocalInput } from '@/lib/format';
-import { read } from '@/lib/session';
+import { read } from '@/lib/core/queries';
 import type { Product, ProductRelease } from '@/lib/growth/types';
 import { GROUP, POINTS, RESULT, options } from '@/lib/growth/words';
 import { Buttons, Decision, Do, file, isOpen, waitsFor } from '@/components/growth/shared';

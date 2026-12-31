@@ -2,7 +2,7 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { fmtDate, fmtDateTime } from '@/lib/format';
 import { subjectHref } from '@/lib/labels';
-import { read } from '@/lib/session';
+import { read } from '@/lib/core/queries';
 import { CASE_KINDS, unitName, type CaseDetail } from '@/lib/stock';
 import { Action } from '@/components/action';
 import { History } from '@/components/decision';

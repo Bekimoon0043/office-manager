@@ -1,4 +1,4 @@
-import { read } from '@/lib/session';
+import { read } from '@/lib/core/queries';
 
 type Evidence = { round: number; evidence: { release: { ref: string } } } | null;
 

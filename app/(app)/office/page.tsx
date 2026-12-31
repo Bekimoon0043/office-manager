@@ -1,8 +1,8 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { choose } from '@/lib/stock';
-import { getMe, read } from '@/lib/session';
-import { KINDS, type Brief, type Home, type Kind, type PersonRow } from '@/lib/office';
+import { loadOfficeList, loadOfficePeople, loadOfficeWorkspace } from '@/lib/core/workspaces';
+import { KINDS, type Home, type Kind } from '@/lib/office';
 import { Action } from '@/components/action';
 import { ITEM, check, person } from '@/components/contracts/shared';
 import { note, pick, text } from '@/components/engineering/shared';
@@ -24,10 +24,8 @@ const LISTS: Record<string, Kind[]> = { leave: ['leave'], services: ['supplies',
 export default async function OfficePage({ searchParams }: { searchParams: Promise<{ view?: string; kind?: string; closed?: string }> }) {
   const sp = await searchParams;
   const view = VIEWS.find(([k]) => k === sp.view)?.[0] ?? 'now', closed = sp.closed === '1';
-  const [me, h] = await Promise.all([getMe(), read<Home>('office_home')]);
   const kinds = LISTS[view] ?? [], kind = kinds.find((k) => k === sp.kind) ?? null;
-  const rows = view === 'now' ? [] : await read<Brief[]>('office_list', { p_kinds: kind ? [kind] : kinds, p_closed: closed });
-  const staff = view === 'people' ? await read<PersonRow[]>('office_people') : [];
+  const { me, home: h, rows, staff } = await loadOfficeWorkspace(view, kind, closed);
   const teams = tally(staff.filter((p) => p.status !== 'departed').map((p) => p.division ?? 'No division yet'), 8);
   const url = (o: { kind?: string | null; closed?: boolean }) => `/office?${new URLSearchParams({ view, ...(o.kind ? { kind: o.kind } : {}), ...(o.closed ? { closed: '1' } : {}) })}`;
   return (
@@ -72,7 +70,7 @@ async function actions(view: (typeof VIEWS)[number][0], h: Home, me: string) {
   if (view === 'services') return <>{supplies}{support}{visit}{trip}</>;
   if (view === 'meetings') return <Action label="Call a meeting" variant="primary" operation="meeting.save" redirectTo={to} fields={await meetingFields()} />;
   if (view === 'letters') {
-    const old = can.doc || can.mgt || can.lead ? await read<Brief[]>('office_list', { p_kinds: ['notice'] }) : [];
+    const old = can.doc || can.mgt || can.lead ? await loadOfficeList(['notice']) : [];
     return <>
       {can.doc || can.mgt || can.proc ? <Action label="Register a letter" variant="primary" operation="letter.receive" redirectTo={to} fields={await receiveFields()} /> : null}
       <Action label="Write a letter" operation="letter.draft" redirectTo={to} description="Attach the draft. It goes out after its release." fields={await letterFields()} />
@@ -81,7 +79,7 @@ async function actions(view: (typeof VIEWS)[number][0], h: Home, me: string) {
   }
   return <>
     {can.mgt || can.lead ? <Action label="Ask for a new position" operation="hiring.request" redirectTo={to} fields={hiringFields()} /> : null}
-    {can.mgt ? <Action label="Prepare a new employee" operation="onboarding.open" redirectTo={to} description="For a registered person who has not started, or somebody who comes back." fields={[pick('person_id', 'Person', (await read<PersonRow[]>('office_people')).filter((p) => p.id !== me).map((p) => ({ value: p.id, label: `${p.name} (${p.ref ?? 'no number'})` })), { required: true }), check('returning', 'This person left and comes back'), ...startFields()]} /> : null}
+    {can.mgt ? <Action label="Prepare a new employee" operation="onboarding.open" redirectTo={to} description="For a registered person who has not started, or somebody who comes back." fields={[pick('person_id', 'Person', (await loadOfficePeople()).filter((p) => p.id !== me).map((p) => ({ value: p.id, label: `${p.name} (${p.ref ?? 'no number'})` })), { required: true }), check('returning', 'This person left and comes back'), ...startFields()]} /> : null}
     {can.mgt || can.lead || can.team ? <Action label="Move an employee" operation="move.request" redirectTo={to} description="Both leads and management confirm. Rights in the old division end on the day of the move." fields={[person('person_id', 'Employee', '', { excludePersonIds: [me] }), ...moveFields()]} /> : null}
     {can.mgt || can.lead || can.team ? <Action label="Start a departure" operation="departure.open" redirectTo={to} description="Management confirms it. The access ends at the time you enter, and the clearance runs beside it." fields={[person('person_id', 'Employee', '', { excludePersonIds: [me] }), ...departureFields]} /> : null}
     <Action label="Correct my record" operation="staff.correct" redirectTo={to} fields={[pick('field', 'What is wrong', choose({ full_name: 'Name', phone: 'Phone number', job_title: 'Job title', location: 'Place of work', other: 'Something else' }), { required: true }), text('value', 'It should be', '', { required: true }), note('Why', true, 'reason')]} />

@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { dayInCompanyTz, fmtDate } from '@/lib/format';
-import { read } from '@/lib/session';
+import { read } from '@/lib/core/queries';
 import type { ProductsHome } from '@/lib/growth/types';
 import { CustomerButton, IncidentRow, ProductButton, ReleaseRow } from '@/components/growth/products';
 import { LINK } from '@/components/engineering/shared';

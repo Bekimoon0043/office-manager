@@ -1,6 +1,6 @@
 import { notFound, redirect } from 'next/navigation';
 import { subjectHref } from '@/lib/labels';
-import { read } from '@/lib/session';
+import { read } from '@/lib/core/queries';
 import { isId } from '@/components/stock/shared';
 
 const DIRECT = ['buy_request', 'buy_round', 'buy_order', 'buy_shipment', 'buy_supplier', 'buy_budget', 'buy_payment', 'buy_case'];

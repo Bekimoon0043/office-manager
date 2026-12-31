@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { fmtDate, fmtDateTime, toLocalInput } from '@/lib/format';
-import { read } from '@/lib/session';
+import { read } from '@/lib/core/queries';
 import { choose } from '@/lib/stock';
 import { SEVERITY, SEVERITY_SHORT, type DefectPage } from '@/lib/rollout';
 import { Action } from '@/components/action';

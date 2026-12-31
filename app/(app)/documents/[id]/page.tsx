@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
-import { getMe, read } from '@/lib/session';
+import { getMe } from '@/lib/session';
+import { read } from '@/lib/core/queries';
 import { peopleNames, linkedRecords } from '@/lib/data';
 import { createClient } from '@/lib/supabase/server';
 import { fmtDateTime } from '@/lib/format';

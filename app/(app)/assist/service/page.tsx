@@ -1,6 +1,6 @@
 import Link from 'next/link';
 import { fmtDate, fmtDateTime, fmtNumber } from '@/lib/format';
-import { read } from '@/lib/session';
+import { read } from '@/lib/core/queries';
 import { choose } from '@/lib/stock';
 import { CLASSES, FAULTS, WRONG, type Provider, type Recovery, type Service, type Setup } from '@/lib/assist';
 import { Action } from '@/components/action';

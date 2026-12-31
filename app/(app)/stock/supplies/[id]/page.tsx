@@ -2,7 +2,7 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { projectChoices, projectOptions } from '@/lib/data';
 import { fmtDate, fmtDateTime } from '@/lib/format';
-import { read } from '@/lib/session';
+import { read } from '@/lib/core/queries';
 import { OWNERS, choose, type SupplyDetail } from '@/lib/stock';
 import { Action, type FieldSpec } from '@/components/action';
 import { History } from '@/components/decision';

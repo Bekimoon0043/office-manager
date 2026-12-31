@@ -1,7 +1,7 @@
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { fmtDate } from '@/lib/format';
-import { read } from '@/lib/session';
+import { read } from '@/lib/core/queries';
 import { CATEGORIES, TRACKING, type ItemDetail } from '@/lib/stock';
 import { Action } from '@/components/action';
 import { GateList, History } from '@/components/decision';

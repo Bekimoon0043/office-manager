@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import { fmtDateTime } from '@/lib/format';
-import { read } from '@/lib/session';
+import { read } from '@/lib/core/queries';
 import { SOURCE_KIND, type Control, type RolloutHome } from '@/lib/rollout';
 import { count, releaseFields } from '@/components/rollout/parts';
 import { Action } from '@/components/action';

@@ -3,7 +3,7 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { projectChoices } from '@/lib/data';
 import { subjectHref } from '@/lib/labels';
-import { read } from '@/lib/session';
+import { read } from '@/lib/core/queries';
 import { OWNERS, type ProjectStock } from '@/lib/stock';
 import { Action } from '@/components/action';
 import { LINK, packageField, pick, text } from '@/components/engineering/shared';
