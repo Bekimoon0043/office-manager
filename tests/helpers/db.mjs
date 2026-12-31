@@ -193,6 +193,7 @@ export class Db {
     if (grant.division) payload.division_id = await this.val('select id from public.divisions where code = $1', [grant.division]);
     if (grant.project_id) payload.project_id = grant.project_id;
     if (grant.process_id) payload.process_id = grant.process_id;
+    if (grant.mandate_ref) payload.mandate_ref = grant.mandate_ref;
     if (payload.division_id && !grant.scope_type) payload.scope_type = 'division';
     if (payload.project_id && !grant.scope_type) payload.scope_type = 'project';
     const r = await this.as(by).ok('role.request_grant', payload);

@@ -107,3 +107,15 @@ test('project roles stay when the company role changes', async () => {
   await change('ops', 'clerk', 'STORE');
   assert.deepEqual(await roles('clerk'), ['ENG/project', 'STORE/company']);
 });
+
+test('the operator opens the login of a worker, never of an account that only management may change', async () => {
+  await db.addPerson('signer', 'Signer', { division: 'EMH', roles: [{ role: 'SIGN', mandate_ref: 'Test mandate' }] });
+  await db.addPerson('auditor', 'Auditor', { division: 'EMH', roles: [{ role: 'AUD' }] });
+  await db.addPerson('starter', 'Starter', { division: 'EMH' });
+  const note = (by, who, kind) => db.q('select public.admin_note_login_action($1, $2, $3)', [id(who), id(by), kind]);
+  for (const kind of ['link', 'two_step_removed']) {
+    for (const who of ['burook', 'ops2', 'signer', 'auditor']) await assert.rejects(note('ops', who, kind), /Only another manager/, `${kind} of ${who}`);
+    for (const who of ['ops2', 'signer', 'auditor']) await note('burook', who, kind);
+    await note('ops', 'starter', kind);
+  }
+});

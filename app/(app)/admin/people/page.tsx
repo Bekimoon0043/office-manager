@@ -123,8 +123,8 @@ export default async function PeoplePage() {
                     ) : <Action label="Activate" operation="person.set_status" base={{ person_id: p.id, status: 'active' }} size="sm" confirm={`Activate ${p.name}? They can sign in once they have a login.`} />
                   ) : null}
                   {mayManage(p) && p.has_login ? <ChangeEmail personId={p.id} name={p.name} email={p.email} /> : null}
-                  {p.status === 'active' && p.id !== me.person.id ? <LoginLink personId={p.id} hasLogin={p.has_login} /> : null}
-                  {p.has_login && p.id !== me.person.id ? <RemoveTwoStep personId={p.id} name={p.name} /> : null}
+                  {mayManage(p) && p.status === 'active' ? <LoginLink personId={p.id} hasLogin={p.has_login} /> : null}
+                  {mayManage(p) && p.has_login ? <RemoveTwoStep personId={p.id} name={p.name} /> : null}
                 </div>
               </li>
             ))}
