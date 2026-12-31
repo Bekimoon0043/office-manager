@@ -13,7 +13,7 @@ import { LinkPending } from '@/components/link-pending';
 import { PlanBar } from '@/components/charts';
 import { Donut } from '@/components/graphs/donut';
 import { Bars, ChartCard, Columns } from '@/components/graphs/parts';
-import { Skyline } from '@/components/graphs/skyline';
+import { EmptySkyline, Skyline } from '@/components/graphs/skyline';
 import { RenewalRow } from '@/components/renewal';
 import { Badge, Empty, FilterChips, Notice, Row, RowLink, Section, Split, StateBadge } from '@/components/ui/display';
 import { Table, Td, Th, Tr } from '@/components/ui/table';
@@ -249,7 +249,7 @@ export default async function DashboardPage({ searchParams }: { searchParams: Pr
           <ChartCard title="Daily reports" note="Complete reports. The frame is what was due.">
             <Columns unit={['report', 'reports']} few={7} height={190} items={b.coverage.map((r) => ({ key: r.business_date, label: String(Number(r.business_date.slice(8))), name: fmtDay(r.business_date), value: r.complete, of: r.expected, href: `/reports?date=${r.business_date}` }))} />
           </ChartCard>
-        ) : null}
+        ) : <ChartCard title="Daily reports" note="Complete reports. The frame is what was due."><Columns unit={['report', 'reports']} height={120} items={[...'1234567'].map((k) => ({ key: k, label: '–', name: 'No report was due', value: 0, of: 1 }))} /><p className="px-4 pb-4 text-sm text-muted sm:px-5">No daily report was due yet. They start with the first running project.</p></ChartCard>}
         {busy.length ? (
           <ChartCard title={company ? 'Who has the most work' : 'Work in my division'} note="Open tasks. Not a measure of performance." className="lg:max-xl:col-span-2">
             <Bars unit={['open task', 'open tasks']} items={busy.map((p) => ({ label: p.name, value: p.open, late: p.overdue, href: `/tasks?view=team&owner=${p.person_id}` }))} />
@@ -318,7 +318,7 @@ export default async function DashboardPage({ searchParams }: { searchParams: Pr
       <Section
         id="projects" title="Projects" count={ongoing.length} className="mt-5"
       >
-        {ongoing.length === 0 ? <Empty>No activated project{division ? ' in this division' : ''} is visible to you.</Empty> : <><div className="border-b border-rule"><Skyline towers={towers} /></div><Folded shown={SHOWN} rows={ongoing.map((p) => <ProjectLine key={p.id} p={p} now={now} />)} /></>}
+        {ongoing.length === 0 ? (division ? <Empty>No activated project in this division is visible to you.</Empty> : <EmptySkyline><p className="font-semibold text-ink">You see no running project yet</p><p className="mt-1">Each project becomes a building here. It fills floor by floor as work is accepted, and a gold line shows the plan for today.</p><Link href="/projects/new" className="tap mt-2 inline-flex min-h-11 items-center font-semibold text-brand">Propose a project</Link></EmptySkyline>) : <><div className="border-b border-rule"><Skyline towers={towers} /></div><Folded shown={SHOWN} rows={ongoing.map((p) => <ProjectLine key={p.id} p={p} now={now} />)} /></>}
       </Section>
 
       <Section title="More details" className="mt-5">

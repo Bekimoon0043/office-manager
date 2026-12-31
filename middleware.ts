@@ -3,7 +3,7 @@ import { NextResponse, type NextRequest } from 'next/server';
 import { contentPolicy } from '@/lib/content-policy';
 import { cookieOptions } from '@/lib/supabase/cookies';
 
-const PUBLIC_PATHS = ['/login', '/auth', '/healthz', '/manifest.webmanifest', '/sw.js', '/icon'];
+const PUBLIC_PATHS = ['/login', '/auth', '/healthz', '/api/mobile', '/manifest.webmanifest', '/sw.js', '/icon'];
 
 export async function middleware(request: NextRequest) {
   const path = request.nextUrl.pathname;

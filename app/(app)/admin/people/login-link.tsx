@@ -3,7 +3,10 @@
 import * as React from 'react';
 import { useRouter } from 'next/navigation';
 import { Button } from '@/components/ui/button';
-import { issueLoginLink, removeTwoStepFor, type LoginLinkResult } from './actions';
+import { FormError, Field, Input } from '@/components/ui/form';
+import { Modal, MODAL_BODY } from '@/components/ui/modal';
+import type { LoginLinkResult } from '@/lib/core/logins';
+import { changeEmailFor, issueLoginLink, removeTwoStepFor } from './actions';
 
 export function LoginLink({ personId, hasLogin }: { personId: string; hasLogin: boolean }) {
   const router = useRouter();
@@ -31,6 +34,38 @@ export function LoginLink({ personId, hasLogin }: { personId: string; hasLogin: 
         </span>
       ) : null}
     </span>
+  );
+}
+
+export function ChangeEmail({ personId, name, email }: { personId: string; name: string; email: string | null }) {
+  const router = useRouter();
+  const [open, setOpen] = React.useState(false);
+  const [value, setValue] = React.useState(email ?? '');
+  const [result, setResult] = React.useState<{ ok: boolean; message: string } | null>(null);
+  const [busy, start] = React.useTransition();
+  const id = React.useId();
+  return (
+    <Modal
+      open={open} onOpenChange={(o) => { setOpen(o); if (o) { setValue(email ?? ''); setResult(null); } }} title={`Sign-in email of ${name}`} describedBy={`${id}-desc`}
+      trigger={<Button size="sm" variant="quiet">Change sign-in email</Button>}
+    >
+      <form
+        className={MODAL_BODY}
+        onSubmit={(e) => { e.preventDefault(); start(async () => {
+          try { const r = await changeEmailFor(personId, value.trim()); setResult(r); if (r.ok) router.refresh(); }
+          catch { setResult({ ok: false, message: 'It could not be changed. Check your connection and try again.' }); }
+        }); }}
+      >
+        <p id={`${id}-desc`} className="text-sm text-muted">They sign in with the new address from now on. The password stays the same. They and every manager are told.</p>
+        <Field id={id} label="New sign-in email" required><Input id={id} type="email" autoComplete="off" required value={value} onChange={(e) => setValue(e.target.value)} /></Field>
+        <FormError>{result && !result.ok ? result.message : null}</FormError>
+        {result?.ok ? <p role="status" className="text-sm font-semibold text-ok">{result.message}</p> : null}
+        <div className="flex flex-wrap gap-2">
+          {result?.ok ? <Button type="button" variant="primary" onClick={() => setOpen(false)}>Close</Button>
+            : <><Button type="submit" variant="primary" disabled={busy || value.trim() === (email ?? '')}>{busy ? 'Working…' : 'Change email'}</Button><Button type="button" variant="secondary" onClick={() => setOpen(false)}>Cancel</Button></>}
+        </div>
+      </form>
+    </Modal>
   );
 }
 

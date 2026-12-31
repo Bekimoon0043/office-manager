@@ -46,6 +46,18 @@ export function Building({ t, className }: { t: Pick<Tower, 'done' | 'plan'>; cl
 
 const Key = ({ box, children }: { box: string; children: React.ReactNode }) => <span className="inline-flex items-center gap-1.5"><span aria-hidden="true" className={`${box} shrink-0`} />{children}</span>;
 
+/** The empty site: only outlines, so that nobody reads them as progress. */
+export function EmptySkyline({ children }: { children: React.ReactNode }) {
+  return (
+    <div className="flex flex-col items-center gap-x-8 gap-y-2 px-4 py-5 sm:flex-row sm:px-5">
+      <div className="flex shrink-0 items-end" aria-hidden="true">
+        {['w-20', 'w-28', 'w-20'].map((w, i) => <div key={i} className={cn(w, i === 1 ? '-mx-2' : 'opacity-60')}><Building t={{ done: 0, plan: null }} /></div>)}
+      </div>
+      <div className="max-w-md text-sm text-muted max-sm:text-center">{children}</div>
+    </div>
+  );
+}
+
 /** Every project as a building. It is finished when the building is full. */
 export function Skyline({ towers }: { towers: Tower[] }) {
   if (!towers.length) return null;

@@ -190,6 +190,7 @@ const TEXT: Record<string, string> = {
   'A06.PROPOSE': 'proposed a routing change', 'A06.CONFIRMED': 'confirmed a routing change', 'A06.ACTIVE': 'put a routing change into effect',
   'A06.EXPIRED': 'ended a routing change', 'A06.REVOKED': 'revoked a routing change', 'A11.POLICY': 'changed a policy setting',
   'ACCESS.GRANT': 'granted record access', 'ACCESS.REVOKE': 'withdrew record access', 'PERSON.STATUS': 'changed an employee’s status',
+  'PERSON.ROLE_CHANGED': 'changed the role of an employee', 'PERSON.EMAIL_CHANGED': 'changed a sign-in email', 'PERSON.PASSWORD_CHANGED': 'changed their own password',
   'PERSON.UPDATE': 'updated an employee record', 'PERSON.LOGIN_LINKED': 'linked a login', 'PERSON.LOGIN_LINK_ISSUED': 'issued a sign-in link',
   'PERSON.TWO_STEP_REMOVED': 'removed two-step sign-in', 'D.LINK': 'linked the record to work', 'VA01.REGISTER': 'registered an employee',
   'PROCESS.SAVE': 'saved a company process',

@@ -4,7 +4,7 @@ import { loadProjectList } from '@/lib/core/workspaces';
 import { ProjectCard } from '@/components/projects/card';
 import { Donut } from '@/components/graphs/donut';
 import { ChartCard } from '@/components/graphs/parts';
-import { Skyline } from '@/components/graphs/skyline';
+import { EmptySkyline, Skyline } from '@/components/graphs/skyline';
 import { stateLabel } from '@/lib/labels';
 import { Empty, PageHeader, Section, Tabs } from '@/components/ui/display';
 import { Button } from '@/components/ui/button';
@@ -36,12 +36,11 @@ export default async function ProjectsPage({ searchParams }: { searchParams: Pro
       <Tabs current={view} tabs={(Object.keys(VIEWS) as View[]).map((k) => ({ key: k, label: VIEWS[k].label, href: k === 'ongoing' ? '/projects' : `/projects?view=${k}`, count: all.filter((p) => inView(p, k)).length }))} />
       {rows.length === 0 ? (
         <Section title={VIEWS[view].label} count={0}>
-          <Empty>
-            {view === 'ongoing' ? 'No activated project is visible to you. A project appears here after management activates it.'
-              : view === 'potential' ? 'No opportunities or pending projects are visible to you.'
+          {view === 'ongoing' ? <EmptySkyline><p className="font-semibold text-ink">You see no running project yet</p><p className="mt-1">Each project becomes a building here. It fills floor by floor as work is accepted, and a gold line shows the plan for today.</p><Link href="/projects/new" className="tap mt-2 inline-flex min-h-11 items-center font-semibold text-brand">Propose a project</Link></EmptySkyline> : <Empty>
+            {view === 'potential' ? 'No opportunities or pending projects are visible to you.'
                 : view === 'exceptions' ? 'No project is paused, under duplicate review or without an owner.'
                   : 'No closed, unsuccessful or terminated projects yet.'}
-          </Empty>
+          </Empty>}
         </Section>
       ) : (
         <>

@@ -18,7 +18,20 @@ export function Donut({ parts, unit, empty = 'Nothing to show yet.', className }
   const [at, setAt] = React.useState<string | null>(null);
   const mask = `d${React.useId().replace(/\W/g, "")}`;
   const total = parts.reduce((n, p) => n + p.value, 0), share = (v: number) => `${Math.round((v / total) * 100)}%`;
-  if (!total) return <p className="px-4 py-6 text-sm text-muted sm:px-5">{empty}</p>;
+  if (!total) {
+    return (
+      <div className={cn('flex flex-col items-center gap-x-6 gap-y-3 px-4 py-4 sm:flex-row sm:px-5', className)}>
+        <svg viewBox="0 0 200 212" className="w-40 shrink-0 overflow-visible" aria-hidden="true">
+          <ellipse cx={100} cy={188} rx={88} ry={17} className="fill-black/8 dark:fill-black/35" />
+          {Array.from({ length: DEPTH }, (_, i) => <circle key={i} cx={100} cy={96 + DEPTH - i} r={R} fill="none" strokeWidth={WIDTH} style={{ stroke: 'color-mix(in srgb, var(--sunken) 78%, #000)' }} />)}
+          <circle cx={100} cy={96} r={R} fill="none" strokeWidth={WIDTH} className="stroke-sunken" />
+          <circle cx={100} cy={96} r={R + WIDTH / 2 - 1} fill="none" stroke="#fff" strokeOpacity={0.35} strokeWidth={1.5} />
+          <text x={100} y={106} textAnchor="middle" className="fill-muted text-[1.75rem] font-semibold">0</text>
+        </svg>
+        <p className="text-sm text-muted max-sm:text-center">{empty}</p>
+      </div>
+    );
+  }
   const solid = parts.filter((p) => p.value > 0), cut = solid.length > 1 ? 3 : 0;
   let from = 0;
   const arcs = solid.map((p) => { const long = (p.value / total) * ROUND, a = { ...p, long: Math.max(1.5, long - cut), from: from + cut / 2 }; from += long; return a; });

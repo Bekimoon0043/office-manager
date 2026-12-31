@@ -250,6 +250,14 @@ export async function startStack({ port = 54321, bare = false } = {}) {
           return send(res, 200, { id: f.id });
         }
       }
+      const adminUser = path.match(/^\/auth\/v1\/admin\/users\/([0-9a-f-]+)$/);
+      if (adminUser && req.method === 'PUT') {
+        const u = users.get(adminUser[1]), body = json();
+        if (claims.role !== 'service_role' || !u) return send(res, 403, { code: 403, error_code: 'not_admin', msg: 'User not allowed' });
+        if (body.email && byEmail(body.email) && byEmail(body.email) !== u) return send(res, 422, { code: 422, error_code: 'email_exists', msg: 'A user with this email address has already been registered' });
+        if (body.email) { u.email = String(body.email).toLowerCase(); await db.q('update auth.users set email = $2 where id = $1', [u.id, u.email]); }
+        return send(res, 200, userJson(u));
+      }
       const adminFactor = path.match(/^\/auth\/v1\/admin\/users\/([0-9a-f-]+)\/factors(?:\/([0-9a-f-]+))?$/);
       if (adminFactor) {
         const u = users.get(adminFactor[1]);
