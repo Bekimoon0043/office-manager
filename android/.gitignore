@@ -1,0 +1,8 @@
+.gradle/
+.kotlin/
+build/
+local.properties
+# The release key is never committed. Without it no update can be installed over the app: keep a copy somewhere safe.
+keystore/
+*.apk
+*.aab
