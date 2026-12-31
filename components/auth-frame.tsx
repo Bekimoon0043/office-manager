@@ -5,7 +5,13 @@ import { Tilt } from '@/components/motion/tilt';
 export function AuthFrame({ title, intro, children, foot }: { title: string; intro?: React.ReactNode; children: React.ReactNode; foot?: React.ReactNode }) {
   return (
     <div className="flex min-h-dvh flex-col lg:flex-row">
-      <Tilt flat max={7} className="flex shrink-0 items-center gap-4 on-chrome px-5 py-5 lg:w-[44%] lg:flex-col lg:justify-center lg:gap-10 lg:px-10">
+      <Tilt flat max={7} className="relative isolate flex shrink-0 items-center gap-4 overflow-hidden on-chrome px-5 py-5 lg:w-[44%] lg:flex-col lg:justify-center lg:gap-10 lg:px-10">
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 -z-10 bg-cover bg-center opacity-45 mix-blend-screen"
+          style={{ backgroundImage: "url('/brand/luxurycon-hero.webp')" }}
+        />
+        <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10 bg-[linear-gradient(135deg,transparent_20%,rgb(3_42_20/.25),transparent_78%)]" />
         <div className="perspective-[900px]"><div className="transform-3d motion-safe:animate-[emblem-in_1100ms_var(--ease-standard)_backwards]"><Coin thick className="w-16 lg:w-64" /></div></div>
         <div className="lg:text-center">
           <p className="leading-none"><Wordmark className="text-xl lg:text-4xl" /></p>

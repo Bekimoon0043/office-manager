@@ -30,6 +30,11 @@ export function Hero({ kicker, title, lead, figures, figuresLabel, children }: {
   return (
     <Tilt as="header" flat max={4} className="on-chrome relative isolate mb-5 overflow-hidden rounded-xl p-4 shadow-raised sm:p-6 lg:p-7">
       <div aria-hidden="true" className="absolute inset-0 -z-10 bg-[radial-gradient(90%_140%_at_85%_-20%,var(--chrome-active),transparent_65%),radial-gradient(60%_90%_at_0%_110%,rgb(217_180_143/.10),transparent_70%)] print:hidden" />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 -z-10 bg-cover bg-[center_right] opacity-25 mix-blend-screen print:hidden"
+        style={{ backgroundImage: "url('/brand/luxurycon-hero.webp')" }}
+      />
       <Coin className="pointer-events-none absolute -top-10 -right-14 -z-10 w-72 opacity-[.13] select-none lg:-top-16 lg:-right-10 lg:w-[26rem] print:hidden" />
       <div className={cn('grid items-center gap-x-8 gap-y-4', children ? 'lg:grid-cols-[minmax(0,2fr)_minmax(0,3fr)]' : '')}>
         <div className="min-w-0">
