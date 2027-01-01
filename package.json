@@ -16,6 +16,8 @@
     "test": "node --test --test-concurrency=1 tests/",
     "worker": "node --env-file-if-exists=.env.local worker/index.mjs",
     "bootstrap": "node --env-file=.env.local scripts/bootstrap.mjs",
+    "railway:keys": "node scripts/railway-keys.mjs",
+    "restore": "node --env-file=.env.local scripts/restore.mjs",
     "db:setup-sql": "node scripts/build-setup-sql.mjs",
     "db:reference-data": "node scripts/build-reference-data.mjs"
   },

@@ -37,8 +37,8 @@ export async function middleware(request: NextRequest) {
     },
   });
 
-  // Checks the signature of the session and refreshes it when needed. With the signing keys of a current Supabase
-  // project this needs no question to the auth server; with the older shared secret it asks there. What the person
+  // Checks the signature of the session and refreshes it when needed. The login server
+  // is asked, because the signing secret stays there. What the person
   // may see, and whether the second step is still missing, is decided by the database on every read (getMe).
   const { data } = await supabase.auth.getClaims();
   const signedIn = Boolean(data?.claims);

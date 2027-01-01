@@ -9,6 +9,7 @@ spec_extract
 tests
 *.tsbuildinfo
 docs
-supabase
+supabase/*
+!supabase/migrations
 README.md
 android

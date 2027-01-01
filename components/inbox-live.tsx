@@ -4,35 +4,29 @@ import * as React from 'react';
 import { useRouter } from 'next/navigation';
 import { browserClient } from '@/lib/supabase/client';
 
-/**
- * Refreshes the current screen when a new inbox entry arrives for the signed-in person
- * (Supabase Realtime, filtered by row level security to their own rows). If Realtime is not
- * enabled on the project the page still works: counts refresh on navigation.
- */
+const EVERY = 60_000;
+
+/** Refreshes the current screen when a new inbox entry arrived. It asks once a minute, and only while the page is looked at. */
 export function InboxLive({ personId }: { personId: string }) {
   const router = useRouter();
   React.useEffect(() => {
-    let timer: ReturnType<typeof setTimeout> | undefined;
     let left = false;
-    let leave = () => {};
-    // after the page is usable: listening is never what the reader waits for
-    const start = setTimeout(() => void browserClient().then((supabase) => {
-      if (left) return;
-      const channel = supabase
-        .channel(`inbox:${personId}`)
-        .on('postgres_changes', { event: 'INSERT', schema: 'public', table: 'inbox_items', filter: `recipient_id=eq.${personId}` }, () => {
-          clearTimeout(timer);
-          timer = setTimeout(() => router.refresh(), 400);
-        })
-        .subscribe();
-      leave = () => void supabase.removeChannel(channel);
-    }).catch(() => {}), 1500);
-    return () => {
-      left = true;
-      clearTimeout(start);
-      clearTimeout(timer);
-      leave();
+    let known: string | null | undefined;
+    const ask = async () => {
+      if (document.hidden) return;
+      try {
+        const supabase = await browserClient();
+        const { data, error } = await supabase.from('inbox_items').select('id').eq('recipient_id', personId).order('created_at', { ascending: false }).limit(1);
+        if (left || error) return;
+        const newest = (data[0]?.id as string | undefined) ?? null;
+        if (known !== undefined && newest !== known) router.refresh();
+        known = newest;
+      } catch { /* the next round asks again */ }
     };
+    // after the page is usable: listening is never what the reader waits for
+    const start = setTimeout(ask, 1500), round = setInterval(ask, EVERY);
+    document.addEventListener('visibilitychange', ask);
+    return () => { left = true; clearTimeout(start); clearInterval(round); document.removeEventListener('visibilitychange', ask); };
   }, [personId, router]);
   return null;
 }

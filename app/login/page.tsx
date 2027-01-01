@@ -12,7 +12,7 @@ export default async function LoginPage({ searchParams }: { searchParams: Promis
   return (
     <AuthFrame title="Sign in" foot="Accounts are issued by management. If you have no login, ask management for one.">
       {!configured ? (
-        <FormError className="mt-4">The application is not connected to Supabase yet. Set NEXT_PUBLIC_SUPABASE_URL and NEXT_PUBLIC_SUPABASE_ANON_KEY (see docs/deploy.md).</FormError>
+        <FormError className="mt-4">The application is not connected to its data service yet. Set NEXT_PUBLIC_SUPABASE_URL and NEXT_PUBLIC_SUPABASE_ANON_KEY (see docs/railway.md).</FormError>
       ) : (
         <LoginForm next={sp.next ?? '/'} linkError={sp.error === 'link'} />
       )}

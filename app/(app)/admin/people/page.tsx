@@ -20,10 +20,12 @@ const GRANTABLE = ['LEAD', 'PM', 'ENG', 'REV', 'ACC', 'BUY', 'PROC', 'STORE', 'H
 /** Roles that control the company or the platform. Another manager approves them (op_person_add). */
 const CONTROL = ['MGT', 'IT', 'SIGN', 'AUD'];
 
-export default async function PeoplePage() {
+export default async function PeoplePage({ searchParams }: { searchParams: Promise<{ added?: string }> }) {
   const me = await getMe();
   if (!(me.is_mgt || me.is_it)) redirect('/admin');
   const [people, projects, processes] = await Promise.all([read<Person[]>('admin_people'), projectOptions(), processOptions()]);
+  const { added } = await searchParams;
+  const fresh = people.find((p) => p.id === added && !p.has_login && p.status === 'active');
   const roleOptions: Option[] = GRANTABLE.map((r) => ({ value: r, label: `${r} · ${ROLE_NAMES[r] ?? r}` }));
   const personFields = (p?: Person): FieldSpec[] => [
     { name: 'full_name', label: 'Full name', required: true, defaultValue: p?.name ?? '' },
@@ -54,13 +56,21 @@ export default async function PeoplePage() {
         <PageHeader
           back={{ href: '/admin', label: 'Administration' }}
           title="People, roles and logins"
-          actions={<Action label="Add user" operation="person.add" variant="primary" description="They are active at once. Then press “Create login” beside their name and give them the link." fields={addFields} />}
+          actions={<Action label="Add user" operation="person.add" variant="primary" redirectTo="/admin/people?added={person_id}" description="They are active at once. The next step creates their login." fields={addFields} />}
         >
           <p className="mt-2 max-w-2xl text-sm text-muted">
             Management and the platform operator add users, change their role, details and sign-in email, and suspend an account. Management, operator, signatory and audit roles also need another manager. Everything is recorded, and the person is told. Technical and financial authority are not roles: they are set under “Who decides”.
           </p>
         </PageHeader>
       </div>
+      {fresh && mayManage(fresh) ? (
+        <Section title={${fresh.name} was added} className="mb-5">
+          <div className="px-4 py-4">
+            <p className="mb-3 max-w-2xl text-sm text-muted">Create their login now. You get a link that works once: give it to them, and they choose their own password. They sign in with <span className="font-semibold">{fresh.email}</span>.</p>
+            <LoginLink personId={fresh.id} hasLogin={false} />
+          </div>
+        </Section>
+      ) : null}
       <Section count={people.length} title="Employees">
         {people.length === 0 ? <Empty>No employee records.</Empty> : (
           <ul>

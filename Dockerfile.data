@@ -1,0 +1,17 @@
+# The data service on Railway: logins, records, files and backups (data/main.mjs).
+FROM supabase/gotrue:v2.201.0 AS logins
+FROM postgrest/postgrest:v14.18 AS records
+
+FROM node:22-alpine
+RUN apk add --no-cache ca-certificates postgresql18-client
+WORKDIR /app
+COPY --from=logins /usr/local/bin/auth /usr/local/bin/auth
+COPY --from=logins /usr/local/etc/auth/migrations /opt/auth/migrations
+COPY --from=records /bin/postgrest /usr/local/bin/postgrest
+COPY data/package.json data/package-lock.json ./
+RUN npm ci --omit=dev --no-audit --no-fund
+COPY data/*.mjs ./
+COPY supabase/migrations ./migrations
+ENV NODE_ENV=production PORT=8000 GOTRUE_DB_MIGRATIONS_PATH=/opt/auth/migrations
+EXPOSE 8000
+CMD ["node", "main.mjs"]

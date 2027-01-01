@@ -1,0 +1,37 @@
+name: Data service
+on:
+  push:
+    paths: ['data/**', 'Dockerfile.data', 'supabase/migrations/**', 'tests/data-service/**', '.github/workflows/data-service.yml']
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        postgres: ['17', '18']
+    env:
+      JWT_SECRET: only-for-this-check-only-for-this-check
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm }
+      - run: npm ci --no-audit --no-fund
+      - run: docker build -f Dockerfile.data -t data .
+      - name: Start two empty databases and services
+        run: |
+          docker network create check
+          for n in 1 2; do
+            docker run -d --name db$n --network check -e POSTGRES_PASSWORD=check -e POSTGRES_DB=railway postgres:${{ matrix.postgres }}-alpine
+            docker run -d --name data$n --network check --restart always -v files$n:/data -p 800$n:8000 \
+              -e JWT_SECRET -e DATABASE_URL=postgresql://postgres:check@db$n:5432/railway -e APP_URL=http://localhost:3000 \
+              -e ALLOW_RESTORE=$([ $n = 2 ] && echo yes || echo no) data
+          done
+      - run: node tests/data-service/check.mjs fill /tmp/backup.tar
+        env: { DATA_URL: 'http://127.0.0.1:8001' }
+      - run: node tests/data-service/check.mjs restored /tmp/backup.tar
+        env: { DATA_URL: 'http://127.0.0.1:8002' }
+      - if: always()
+        run: for n in 1 2; do docker logs --tail 60 data$n 2>&1; done
