@@ -64,7 +64,7 @@ export default async function PeoplePage({ searchParams }: { searchParams: Promi
         </PageHeader>
       </div>
       {fresh && mayManage(fresh) ? (
-        <Section title={${fresh.name} was added} className="mb-5">
+        <Section title={fresh.name + ' was added'} className="mb-5">
           <div className="px-4 py-4">
             <p className="mb-3 max-w-2xl text-sm text-muted">Create their login now. You get a link that works once: give it to them, and they choose their own password. They sign in with <span className="font-semibold">{fresh.email}</span>.</p>
             <LoginLink personId={fresh.id} hasLogin={false} />

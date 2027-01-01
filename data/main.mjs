@@ -176,7 +176,7 @@ async function deliver(res, object, name) {
   const type = object.mime_type ?? 'application/octet-stream';
   const shown = name === null && SHOWN.test(type);
   res.writeHead(200, {
-    ...CORS, 'Content-Type': shown ? type : SHOWN.test(type) ? type : 'application/octet-stream', 'Content-Length': info.size, 'Cache-Control': 'private, no-store',
+    ...CORS, 'Content-Type': SHOWN.test(type) ? type : 'application/octet-stream', 'Content-Length': info.size, 'Cache-Control': 'private, no-store',
     ...(shown ? {} : { 'Content-Disposition': `attachment; filename*=UTF-8''${encodeURIComponent(name || 'file')}` }),
   });
   await pipeline(createReadStream(path), res).catch(() => {});
@@ -231,10 +231,9 @@ async function restore(req, res) {
     await openBackup(path).catch((e) => { throw new Refused(400, e.message); });
     say('warn', 'restoring a backup');
     await stopChildren();
-    const client = new pg.Client({ connectionString: databaseUrl });
-    await client.connect();
-    const made = await restoreBackup({ path, client, databaseUrl, filePath });
-    await client.end();
+    await pool.end();
+    const connect = async (connectionString) => { const c = new pg.Client({ connectionString }); await c.connect(); return c; };
+    const made = await restoreBackup({ path, connect, databaseUrl, filePath });
     say('warn', `backup of ${made.made_at} restored`);
     json(res, 200, { ok: true, made_at: made.made_at });
   } finally {

@@ -65,7 +65,7 @@ test('no API role can write a business table or call an internal function direct
     'get_project', 'get_project_buying', 'get_project_contracts', 'get_project_stock', 'get_reading', 'get_release', 'get_release_defect', 'get_release_item', 'get_renewal',
     'get_renewal_case', 'get_report', 'get_review', 'get_review_challenge', 'get_space', 'get_stock_case', 'get_stock_change', 'get_stock_count', 'get_stock_demand',
     'get_stock_issue', 'get_stock_item', 'get_stock_place', 'get_stock_service', 'get_stock_supply', 'get_stock_transfer', 'get_stock_unit', 'get_submittal', 'get_task',
-    'get_work_front', 'get_workshop_definition', 'get_workshop_order', 'growth_home', 'growth_locate', 'growth_mine', 'growth_page', 'my_answers', 'my_results', 'my_work',
+    'get_work_front', 'get_workshop_definition', 'get_workshop_order', 'growth_home', 'growth_locate', 'growth_mine', 'growth_page', 'last_backup', 'my_answers', 'my_results', 'my_work',
     'offer_checks', 'office_calendar', 'office_home', 'office_list', 'office_people', 'office_readable', 'office_setup', 'office_staff_file', 'office_visit_choices',
     'open_file', 'products_home', 'project_progress_history', 'quality_overview', 'record_controls', 'release_evidence', 'renewals_overview', 'report_corrections_page', 'report_explanation',
     'report_service', 'reports_home', 'rollout_home', 'rollout_mine', 'routing_overview', 'routing_preview', 'scan_stock', 'search', 'spaces_home',

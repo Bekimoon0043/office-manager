@@ -115,15 +115,28 @@ export async function openBackup(path) {
   return { manifest, extract: async (name, to) => { await mkdir(dirname(to), { recursive: true }); await pipeline(part(all.get(name)), createWriteStream(`${to}.part`)); await rename(`${to}.part`, to); } };
 }
 
-/** Replaces the whole database and adds the files. The caller has stopped everything else that uses them. */
-export async function restoreBackup({ path, client, databaseUrl, filePath }) {
+/**
+ * Loads the backup into a new database beside the present one and swaps them only when it is complete.
+ * The replaced database stays as "<name>_replaced" until the next restore. The caller has stopped everything else.
+ */
+export async function restoreBackup({ path, connect, databaseUrl, filePath }) {
   const backup = await openBackup(path);
-  const dump = join(tmpdir(), `restore-${randomUUID()}.dump`);
+  const dump = join(tmpdir(), `restore-${randomUUID()}.dump`), name = decodeURIComponent(new URL(databaseUrl).pathname.slice(1));
+  const id = (v) => `"${v.replace(/"/g, '""')}"`, next = `${name}_restoring`, old = `${name}_replaced`;
+  const on = (database) => { const u = new URL(databaseUrl); u.pathname = `/${encodeURIComponent(database)}`; return u.toString(); };
   try {
     for (const e of backup.manifest.entries) if (e.id) await backup.extract(e.name, filePath(e.id));
     await backup.extract('database.dump', dump);
-    await client.query('drop schema if exists app, public, storage, auth, supabase_migrations cascade; create schema public;');
-    await run('pg_restore', ['--exit-on-error', '--single-transaction', '--clean', '--if-exists', `--dbname=${new URL(databaseUrl).pathname.slice(1)}`, dump], pgEnv(databaseUrl));
+    const here = await connect(databaseUrl);
+    try { await here.query(`drop database if exists ${id(next)} with (force)`); await here.query(`create database ${id(next)} template template0`); } finally { await here.end(); }
+    await run('pg_restore', ['--exit-on-error', `--dbname=${next}`, dump], pgEnv(on(next)));
+    const beside = await connect(on('template1'));
+    try {
+      await beside.query(`drop database if exists ${id(old)} with (force)`);
+      await beside.query('select pg_terminate_backend(pid) from pg_stat_activity where datname = $1', [name]);
+      await beside.query(`alter database ${id(name)} rename to ${id(old)}`);
+      try { await beside.query(`alter database ${id(next)} rename to ${id(name)}`); } catch (e) { await beside.query(`alter database ${id(old)} rename to ${id(name)}`); throw e; }
+    } finally { await beside.end(); }
   } finally { await rm(dump, { force: true }); }
   return backup.manifest;
 }

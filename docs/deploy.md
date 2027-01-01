@@ -1,5 +1,7 @@
 # Putting the platform online
 
+**The company runs everything on Railway: follow [railway.md](railway.md).** This page describes the other way, with a hosted Supabase project.
+
 You need a Supabase account, a Railway account, and Node 22.9 or later on one computer. Do the steps in order.
 
 ## 1. Database (Supabase)

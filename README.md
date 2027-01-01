@@ -1,6 +1,6 @@
 # Luxurycon Enterprise Management and Business Automation Platform
 
-Next.js 15 (App Router, TypeScript, Tailwind) on Supabase (Postgres, Auth, Storage, Realtime), deployed to Railway as a web service and a worker.
+Next.js 15 (App Router, TypeScript, Tailwind) on PostgreSQL, deployed to Railway as a website, a worker and a data service for logins, access rules and files (`data/`, [docs/railway.md](docs/railway.md)). It speaks the Supabase API, so a hosted Supabase project works as well.
 
 - **Put it online:** [docs/deploy.md](docs/deploy.md)
 - **What is built, and what management must set before first use:** [docs/before-first-use.md](docs/before-first-use.md)
