@@ -325,6 +325,8 @@ export async function startStack({ port = 54321, bare = false } = {}) {
         blobs.set(key, { body, type });
         return send(res, 200, { Key: key, Id: randomUUID() });
       }
+      // the real copy is made by the data service (data/backup.mjs)
+      if (path === '/backup' && req.method === 'POST') return claims.role === 'service_role' ? send(res, 200, Buffer.from('Local test: not a real backup.'), { 'Content-Type': 'application/x-tar' }) : send(res, 403, { message: 'Not allowed.' });
       return send(res, 404, { message: `Not served by the local stack: ${req.method} ${path}` });
     } catch (e) {
       if (path.startsWith('/storage/')) return send(res, 400, { statusCode: e.code === '42501' ? '403' : '400', error: 'Unauthorized', message: e.message });
